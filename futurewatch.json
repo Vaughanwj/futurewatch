@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T00:18:34.395Z",
+  "generatedAt": "2026-11-28T22:39:03.186Z",
   "composite": {
     "value": 57.7,
     "coverage": 1,
@@ -193,24 +193,6 @@
   },
   "stories": [
     {
-      "title": "Context Scaling: A New Frontier of AI Scaling",
-      "link": "https://arxiv.org/abs/2611.33160",
-      "published": "Fri, 27 Nov 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection",
-      "link": "https://arxiv.org/abs/2611.33161",
-      "published": "Fri, 27 Nov 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics",
-      "link": "https://arxiv.org/abs/2611.33165",
-      "published": "Fri, 27 Nov 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
       "title": "Interpreting a recent acceleration in pretraining loss",
       "link": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
       "published": "Tue, 24 Nov 2026 00:00:00 -0800",
@@ -269,19 +251,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 280,
+      "fetchMs": 519,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 1,
+      "fetchMs": 2,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 594,
+      "fetchMs": 390,
       "indicatorCount": 1
     },
     {
@@ -293,7 +275,7 @@
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 1000,
+      "fetchMs": 631,
       "indicatorCount": 0
     }
   ],
