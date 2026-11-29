@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T22:39:03.186Z",
+  "generatedAt": "2026-11-29T22:57:36.562Z",
   "composite": {
     "value": 57.7,
     "coverage": 1,
@@ -251,7 +251,7 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 519,
+      "fetchMs": 202,
       "indicatorCount": 1
     },
     {
@@ -263,19 +263,19 @@
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 390,
+      "fetchMs": 166,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 1,
+      "fetchMs": 0,
       "indicatorCount": 7
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 631,
+      "fetchMs": 288,
       "indicatorCount": 0
     }
   ],
@@ -292,7 +292,7 @@
         "slug": "metrTimeHorizon",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 115,
+        "daysOverdue": 116,
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05"
       },
@@ -300,7 +300,7 @@
         "slug": "friLeapAgi",
         "scored": false,
         "status": "stale",
-        "daysOverdue": 109,
+        "daysOverdue": 110,
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11"
       },
@@ -308,7 +308,7 @@
         "slug": "anthropicEconIndex",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 63,
+        "daysOverdue": 64,
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26"
       },
@@ -316,7 +316,7 @@
         "slug": "realTimeEngagement",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 39,
+        "daysOverdue": 40,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -324,7 +324,7 @@
         "slug": "agenticAutonomyLevel",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 39,
+        "daysOverdue": 40,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       }
@@ -437,7 +437,7 @@
         "status": "stale",
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05",
-        "daysOverdue": 115
+        "daysOverdue": 116
       }
     },
     "epochBenchmarks": {
@@ -498,7 +498,7 @@
         "status": "fresh",
         "asOf": "2026-11-17",
         "reviewBy": "2027-02-15",
-        "daysOverdue": -79
+        "daysOverdue": -78
       }
     },
     "arcGap": {
@@ -536,7 +536,7 @@
         "status": "fresh",
         "asOf": "2026-11-19",
         "reviewBy": "2027-01-03",
-        "daysOverdue": -36
+        "daysOverdue": -35
       }
     },
     "selfLearning": {
@@ -551,7 +551,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01",
-        "daysOverdue": -3
+        "daysOverdue": -2
       }
     },
     "realTimeEngagement": {
@@ -572,7 +572,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 39
+        "daysOverdue": 40
       }
     },
     "agenticAutonomyLevel": {
@@ -588,7 +588,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 39
+        "daysOverdue": 40
       }
     },
     "anthropicEconIndex": {
@@ -604,7 +604,7 @@
         "status": "stale",
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26",
-        "daysOverdue": 63
+        "daysOverdue": 64
       }
     },
     "aiIndexEconomy": {
@@ -620,7 +620,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -138
+        "daysOverdue": -137
       }
     },
     "friLeapAgi": {
@@ -636,7 +636,7 @@
         "status": "stale",
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11",
-        "daysOverdue": 109
+        "daysOverdue": 110
       }
     },
     "fliSafetyIndex": {
@@ -654,7 +654,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -48
+        "daysOverdue": -47
       }
     },
     "eciCapability": {
@@ -674,7 +674,7 @@
         "status": "fresh",
         "asOf": "2026-10-26",
         "reviewBy": "2026-12-10",
-        "daysOverdue": -12
+        "daysOverdue": -11
       },
       "carriedForward": true
     }
