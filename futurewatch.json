@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T07:27:20.225Z",
+  "generatedAt": "2026-12-02T14:15:48.599Z",
   "composite": {
     "value": 57.7,
     "coverage": 1,
@@ -193,22 +193,28 @@
   },
   "stories": [
     {
-      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
-      "link": "https://arxiv.org/abs/2611.35062",
-      "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+      "title": "Awareness-Enabled Physics for Missing-Mechanism Discovery in Battery Ageing Dynamics",
+      "link": "https://arxiv.org/abs/2612.00004",
+      "published": "Wed, 02 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "After 15 Years of a Sleeping Beauty: Revitalizing and Extending the GPU Planner",
-      "link": "https://arxiv.org/abs/2611.35069",
-      "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+      "title": "When Road IDs Do Not Transfer: Road-Set-Adaptive Trajectory Recovery Across Cities",
+      "link": "https://arxiv.org/abs/2612.00012",
+      "published": "Wed, 02 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems",
-      "link": "https://arxiv.org/abs/2611.35150",
-      "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+      "title": "From Internal Evidence to Behavioral Commitment in Embodied Skill Selection",
+      "link": "https://arxiv.org/abs/2612.00018",
+      "published": "Wed, 02 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "Takeaways from practicing incident investigation",
+      "link": "https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/",
+      "published": "Tue, 01 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
     },
     {
       "title": "Import AI 483: Google&#8217;s self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
@@ -233,12 +239,6 @@
       "link": "https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/",
       "published": "Mon, 23 Nov 2026 14:11:17 +0000",
       "feed": "Import AI"
-    },
-    {
-      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
-      "link": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-      "published": "Fri, 20 Nov 2026 00:00:00 -0800",
-      "feed": "metr.org"
     },
     {
       "title": "Import AI 481: AI sub-contractors; a wet lab for AI; and subterfuge during development",
@@ -269,7 +269,7 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 235,
+      "fetchMs": 401,
       "indicatorCount": 1
     },
     {
@@ -281,7 +281,7 @@
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 369,
+      "fetchMs": 267,
       "indicatorCount": 1
     },
     {
@@ -293,15 +293,15 @@
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 814,
+      "fetchMs": 862,
       "indicatorCount": 0
     }
   ],
   "freshness": {
     "scored": {
       "total": 9,
-      "fresh": 5,
-      "due": 0,
+      "fresh": 4,
+      "due": 1,
       "stale": 4,
       "unknown": 0
     },
@@ -310,7 +310,7 @@
         "slug": "metrTimeHorizon",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 118,
+        "daysOverdue": 119,
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05"
       },
@@ -318,7 +318,7 @@
         "slug": "friLeapAgi",
         "scored": false,
         "status": "stale",
-        "daysOverdue": 112,
+        "daysOverdue": 113,
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11"
       },
@@ -326,7 +326,7 @@
         "slug": "anthropicEconIndex",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 66,
+        "daysOverdue": 67,
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26"
       },
@@ -334,7 +334,7 @@
         "slug": "realTimeEngagement",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 42,
+        "daysOverdue": 43,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -342,9 +342,17 @@
         "slug": "agenticAutonomyLevel",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 42,
+        "daysOverdue": 43,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
+      },
+      {
+        "slug": "selfLearning",
+        "scored": true,
+        "status": "due",
+        "daysOverdue": 1,
+        "asOf": "2026-06-05",
+        "reviewBy": "2026-12-01"
       }
     ]
   },
@@ -455,7 +463,7 @@
         "status": "stale",
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05",
-        "daysOverdue": 118
+        "daysOverdue": 119
       }
     },
     "epochBenchmarks": {
@@ -473,7 +481,7 @@
             "score": 0.9684343434343434,
             "model": "GPT-6.2 Astra (max)",
             "date": "2026-11-17",
-            "rows": 343,
+            "rows": 344,
             "retired": true
           },
           {
@@ -491,7 +499,7 @@
             "score": 0.9508771929824561,
             "model": "Claude Fable 5.2 (max)",
             "date": "2026-11-09",
-            "rows": 131,
+            "rows": 132,
             "retired": true
           },
           {
@@ -516,7 +524,7 @@
         "status": "fresh",
         "asOf": "2026-11-17",
         "reviewBy": "2027-02-15",
-        "daysOverdue": -76
+        "daysOverdue": -75
       }
     },
     "arcGap": {
@@ -554,7 +562,7 @@
         "status": "fresh",
         "asOf": "2026-11-19",
         "reviewBy": "2027-01-03",
-        "daysOverdue": -33
+        "daysOverdue": -32
       }
     },
     "selfLearning": {
@@ -566,10 +574,10 @@
       "source": "CL-Bench (arXiv:2606.05661) — Gain barely positive across domains",
       "confidence": "judgment",
       "freshness": {
-        "status": "fresh",
+        "status": "due",
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01",
-        "daysOverdue": 0
+        "daysOverdue": 1
       }
     },
     "realTimeEngagement": {
@@ -590,7 +598,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 42
+        "daysOverdue": 43
       }
     },
     "agenticAutonomyLevel": {
@@ -606,7 +614,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 42
+        "daysOverdue": 43
       }
     },
     "anthropicEconIndex": {
@@ -622,7 +630,7 @@
         "status": "stale",
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26",
-        "daysOverdue": 66
+        "daysOverdue": 67
       }
     },
     "aiIndexEconomy": {
@@ -638,7 +646,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -135
+        "daysOverdue": -134
       }
     },
     "friLeapAgi": {
@@ -654,7 +662,7 @@
         "status": "stale",
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11",
-        "daysOverdue": 112
+        "daysOverdue": 113
       }
     },
     "fliSafetyIndex": {
@@ -672,7 +680,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -45
+        "daysOverdue": -44
       }
     },
     "eciCapability": {
@@ -692,13 +700,13 @@
         "status": "fresh",
         "asOf": "2026-10-26",
         "reviewBy": "2026-12-10",
-        "daysOverdue": -9
+        "daysOverdue": -8
       },
       "carriedForward": true
     }
   },
   "errors": [
-    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.59, expected 125.89 — calibration invalid",
+    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.63, expected 125.89 — calibration invalid",
     "eciCapability: no reading this run — carried forward the previous one (as of 2026-10-26)"
   ],
   "escalation": {
