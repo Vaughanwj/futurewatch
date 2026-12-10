@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T02:14:33.154Z",
+  "generatedAt": "2026-12-10T06:30:14.068Z",
   "composite": {
     "value": 57.7,
     "coverage": 1,
@@ -193,21 +193,21 @@
   },
   "stories": [
     {
-      "title": "TraceGate: Cross-Runtime Trace Normalization and Layered Quality Gates for Local Agents",
-      "link": "https://arxiv.org/abs/2612.08011",
-      "published": "Tue, 08 Dec 2026 00:00:00 -0500",
+      "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
+      "link": "https://arxiv.org/abs/2612.13797",
+      "published": "Thu, 10 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "State Tokens for Learning Agents: Steering Values After Training",
-      "link": "https://arxiv.org/abs/2612.08012",
-      "published": "Tue, 08 Dec 2026 00:00:00 -0500",
+      "title": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
+      "link": "https://arxiv.org/abs/2612.13798",
+      "published": "Thu, 10 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "EdgeTal: On-Device Agentic RAG for Privacy-Preserving Talent Discovery",
-      "link": "https://arxiv.org/abs/2612.08013",
-      "published": "Tue, 08 Dec 2026 00:00:00 -0500",
+      "title": "SDGYM Benchmarking generative relational models for synthetic data generation",
+      "link": "https://arxiv.org/abs/2612.13814",
+      "published": "Thu, 10 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
@@ -269,19 +269,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 366,
+      "fetchMs": 348,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 1,
+      "fetchMs": 2,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 914,
+      "fetchMs": 679,
       "indicatorCount": 1
     },
     {
@@ -293,7 +293,7 @@
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 1223,
+      "fetchMs": 657,
       "indicatorCount": 0
     }
   ],
@@ -310,7 +310,7 @@
         "slug": "metrTimeHorizon",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 126,
+        "daysOverdue": 127,
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05"
       },
@@ -318,7 +318,7 @@
         "slug": "friLeapAgi",
         "scored": false,
         "status": "stale",
-        "daysOverdue": 120,
+        "daysOverdue": 121,
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11"
       },
@@ -326,7 +326,7 @@
         "slug": "anthropicEconIndex",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 74,
+        "daysOverdue": 75,
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26"
       },
@@ -334,7 +334,7 @@
         "slug": "realTimeEngagement",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 50,
+        "daysOverdue": 51,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -342,7 +342,7 @@
         "slug": "agenticAutonomyLevel",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 50,
+        "daysOverdue": 51,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -350,7 +350,7 @@
         "slug": "selfLearning",
         "scored": true,
         "status": "due",
-        "daysOverdue": 8,
+        "daysOverdue": 9,
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01"
       }
@@ -463,7 +463,7 @@
         "status": "stale",
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05",
-        "daysOverdue": 126
+        "daysOverdue": 127
       }
     },
     "epochBenchmarks": {
@@ -524,7 +524,7 @@
         "status": "fresh",
         "asOf": "2026-11-17",
         "reviewBy": "2027-02-15",
-        "daysOverdue": -68
+        "daysOverdue": -67
       }
     },
     "arcGap": {
@@ -555,14 +555,14 @@
           }
         ]
       },
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-09",
       "source": "ARC Prize leaderboard (arcprize.org/leaderboard) — ARC-AGI-2 Semi-Private, ARC-AGI-3 Standard harness",
       "confidence": "verified",
       "freshness": {
         "status": "fresh",
-        "asOf": "2026-12-04",
-        "reviewBy": "2027-01-18",
-        "daysOverdue": -40
+        "asOf": "2026-12-09",
+        "reviewBy": "2027-01-23",
+        "daysOverdue": -44
       }
     },
     "selfLearning": {
@@ -577,7 +577,7 @@
         "status": "due",
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01",
-        "daysOverdue": 8
+        "daysOverdue": 9
       }
     },
     "realTimeEngagement": {
@@ -598,7 +598,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 50
+        "daysOverdue": 51
       }
     },
     "agenticAutonomyLevel": {
@@ -614,7 +614,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 50
+        "daysOverdue": 51
       }
     },
     "anthropicEconIndex": {
@@ -630,7 +630,7 @@
         "status": "stale",
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26",
-        "daysOverdue": 74
+        "daysOverdue": 75
       }
     },
     "aiIndexEconomy": {
@@ -646,7 +646,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -127
+        "daysOverdue": -126
       }
     },
     "friLeapAgi": {
@@ -662,7 +662,7 @@
         "status": "stale",
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11",
-        "daysOverdue": 120
+        "daysOverdue": 121
       }
     },
     "fliSafetyIndex": {
@@ -680,7 +680,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -37
+        "daysOverdue": -36
       }
     },
     "eciCapability": {
@@ -700,7 +700,7 @@
         "status": "fresh",
         "asOf": "2026-10-26",
         "reviewBy": "2026-12-10",
-        "daysOverdue": -1
+        "daysOverdue": 0
       },
       "carriedForward": true
     }
