@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T06:30:14.068Z",
+  "generatedAt": "2026-12-11T08:18:09.843Z",
   "composite": {
     "value": 57.7,
     "coverage": 1,
@@ -193,21 +193,21 @@
   },
   "stories": [
     {
-      "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
-      "link": "https://arxiv.org/abs/2612.13797",
-      "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+      "title": "Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening",
+      "link": "https://arxiv.org/abs/2612.15599",
+      "published": "Fri, 11 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
-      "link": "https://arxiv.org/abs/2612.13798",
-      "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+      "title": "ChEBI2Logic: Natural Language to Logic Translation for Chemical Classification",
+      "link": "https://arxiv.org/abs/2612.15625",
+      "published": "Fri, 11 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "SDGYM Benchmarking generative relational models for synthetic data generation",
-      "link": "https://arxiv.org/abs/2612.13814",
-      "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "link": "https://arxiv.org/abs/2612.15631",
+      "published": "Fri, 11 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
@@ -269,39 +269,39 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 348,
+      "fetchMs": 229,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 2,
+      "fetchMs": 1,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 679,
+      "fetchMs": 325,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 0,
+      "fetchMs": 1,
       "indicatorCount": 7
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 657,
+      "fetchMs": 571,
       "indicatorCount": 0
     }
   ],
   "freshness": {
     "scored": {
       "total": 9,
-      "fresh": 4,
-      "due": 1,
+      "fresh": 3,
+      "due": 2,
       "stale": 4,
       "unknown": 0
     },
@@ -310,7 +310,7 @@
         "slug": "metrTimeHorizon",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 127,
+        "daysOverdue": 128,
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05"
       },
@@ -318,7 +318,7 @@
         "slug": "friLeapAgi",
         "scored": false,
         "status": "stale",
-        "daysOverdue": 121,
+        "daysOverdue": 122,
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11"
       },
@@ -326,7 +326,7 @@
         "slug": "anthropicEconIndex",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 75,
+        "daysOverdue": 76,
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26"
       },
@@ -334,7 +334,7 @@
         "slug": "realTimeEngagement",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 51,
+        "daysOverdue": 52,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -342,7 +342,7 @@
         "slug": "agenticAutonomyLevel",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 51,
+        "daysOverdue": 52,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -350,9 +350,17 @@
         "slug": "selfLearning",
         "scored": true,
         "status": "due",
-        "daysOverdue": 9,
+        "daysOverdue": 10,
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01"
+      },
+      {
+        "slug": "eciCapability",
+        "scored": true,
+        "status": "due",
+        "daysOverdue": 1,
+        "asOf": "2026-10-26",
+        "reviewBy": "2026-12-10"
       }
     ]
   },
@@ -463,7 +471,7 @@
         "status": "stale",
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05",
-        "daysOverdue": 127
+        "daysOverdue": 128
       }
     },
     "epochBenchmarks": {
@@ -524,7 +532,7 @@
         "status": "fresh",
         "asOf": "2026-11-17",
         "reviewBy": "2027-02-15",
-        "daysOverdue": -67
+        "daysOverdue": -66
       }
     },
     "arcGap": {
@@ -562,7 +570,7 @@
         "status": "fresh",
         "asOf": "2026-12-09",
         "reviewBy": "2027-01-23",
-        "daysOverdue": -44
+        "daysOverdue": -43
       }
     },
     "selfLearning": {
@@ -577,7 +585,7 @@
         "status": "due",
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01",
-        "daysOverdue": 9
+        "daysOverdue": 10
       }
     },
     "realTimeEngagement": {
@@ -598,7 +606,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 51
+        "daysOverdue": 52
       }
     },
     "agenticAutonomyLevel": {
@@ -614,7 +622,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 51
+        "daysOverdue": 52
       }
     },
     "anthropicEconIndex": {
@@ -630,7 +638,7 @@
         "status": "stale",
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26",
-        "daysOverdue": 75
+        "daysOverdue": 76
       }
     },
     "aiIndexEconomy": {
@@ -646,7 +654,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -126
+        "daysOverdue": -125
       }
     },
     "friLeapAgi": {
@@ -662,7 +670,7 @@
         "status": "stale",
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11",
-        "daysOverdue": 121
+        "daysOverdue": 122
       }
     },
     "fliSafetyIndex": {
@@ -680,7 +688,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -36
+        "daysOverdue": -35
       }
     },
     "eciCapability": {
@@ -697,10 +705,10 @@
       "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — Epoch Capabilities Index",
       "confidence": "verified",
       "freshness": {
-        "status": "fresh",
+        "status": "due",
         "asOf": "2026-10-26",
         "reviewBy": "2026-12-10",
-        "daysOverdue": 0
+        "daysOverdue": 1
       },
       "carriedForward": true
     }
