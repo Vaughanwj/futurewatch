@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T13:07:30.279Z",
+  "generatedAt": "2026-12-16T07:50:12.781Z",
   "composite": {
     "value": 57.7,
     "coverage": 1,
@@ -193,22 +193,28 @@
   },
   "stories": [
     {
-      "title": "Is It Culture or Numbers? Disentangling Cultural Bias from Numerical Fragility in LLM Mathematical Reasoning",
-      "link": "https://arxiv.org/abs/2612.19048",
-      "published": "Tue, 15 Dec 2026 00:00:00 -0500",
+      "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
+      "link": "https://arxiv.org/abs/2612.22966",
+      "published": "Wed, 16 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "The Last Mile of Model Safety: Targeted Model Repair",
-      "link": "https://arxiv.org/abs/2612.19057",
-      "published": "Tue, 15 Dec 2026 00:00:00 -0500",
+      "title": "SkillRefiner: Offline Skill Refinement from Historical Agent Traces",
+      "link": "https://arxiv.org/abs/2612.22969",
+      "published": "Wed, 16 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "CloudGym: Can AI Agents Manage Shared Cloud Infrastructure?",
-      "link": "https://arxiv.org/abs/2612.19067",
-      "published": "Tue, 15 Dec 2026 00:00:00 -0500",
+      "title": "Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act",
+      "link": "https://arxiv.org/abs/2612.22981",
+      "published": "Wed, 16 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "link": "https://metr.org/blog/2026-12-15-monitorability/",
+      "published": "Tue, 15 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
     },
     {
       "title": "How do AI agents behave when facing human and AI adversaries?",
@@ -229,12 +235,6 @@
       "feed": "metr.org"
     },
     {
-      "title": "Takeaways from practicing incident investigation",
-      "link": "https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/",
-      "published": "Tue, 01 Dec 2026 00:00:00 -0800",
-      "feed": "metr.org"
-    },
-    {
       "title": "Import AI 483: Google&#8217;s self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
       "link": "https://jack-clark.net/2026/11/30/import-ai-483-googles-self-healing-datacenter-autonomous-electrical-engineering-ai-and-the-scientific-method/",
       "published": "Mon, 30 Nov 2026 13:31:36 +0000",
@@ -245,43 +245,25 @@
       "link": "https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/",
       "published": "Mon, 23 Nov 2026 14:11:17 +0000",
       "feed": "Import AI"
-    },
-    {
-      "title": "PHP2Shell  Deconstructing the Threat   The Automation Noise",
-      "link": "https://www.youtube.com/watch?v=a1BAKcJ5PcA",
-      "published": "2026-10-25T21:57:28+00:00",
-      "feed": "FutureWatch"
-    },
-    {
-      "title": "Nothing left to love here. Tell the world goodbye.",
-      "link": "https://www.youtube.com/shorts/DNcNz5M2iew",
-      "published": "2026-09-08T05:00:11+00:00",
-      "feed": "FutureWatch"
-    },
-    {
-      "title": "What started out as human, transcended to divine.",
-      "link": "https://www.youtube.com/shorts/ignOaAqspHE",
-      "published": "2026-09-07T05:00:19+00:00",
-      "feed": "FutureWatch"
     }
   ],
   "sourceHealth": [
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 311,
+      "fetchMs": 204,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 2,
+      "fetchMs": 5,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 391,
+      "fetchMs": 429,
       "indicatorCount": 1
     },
     {
@@ -292,8 +274,8 @@
     },
     {
       "source": "rss",
-      "ok": true,
-      "fetchMs": 1762,
+      "ok": false,
+      "fetchMs": 666,
       "indicatorCount": 0
     }
   ],
@@ -310,7 +292,7 @@
         "slug": "metrTimeHorizon",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 132,
+        "daysOverdue": 133,
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05"
       },
@@ -318,7 +300,7 @@
         "slug": "friLeapAgi",
         "scored": false,
         "status": "stale",
-        "daysOverdue": 126,
+        "daysOverdue": 127,
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11"
       },
@@ -326,7 +308,7 @@
         "slug": "anthropicEconIndex",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 80,
+        "daysOverdue": 81,
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26"
       },
@@ -334,7 +316,7 @@
         "slug": "realTimeEngagement",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 56,
+        "daysOverdue": 57,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -342,7 +324,7 @@
         "slug": "agenticAutonomyLevel",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 56,
+        "daysOverdue": 57,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -350,7 +332,7 @@
         "slug": "selfLearning",
         "scored": true,
         "status": "due",
-        "daysOverdue": 14,
+        "daysOverdue": 15,
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01"
       },
@@ -358,7 +340,7 @@
         "slug": "eciCapability",
         "scored": true,
         "status": "due",
-        "daysOverdue": 5,
+        "daysOverdue": 6,
         "asOf": "2026-10-26",
         "reviewBy": "2026-12-10"
       }
@@ -471,7 +453,7 @@
         "status": "stale",
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05",
-        "daysOverdue": 132
+        "daysOverdue": 133
       }
     },
     "epochBenchmarks": {
@@ -532,7 +514,7 @@
         "status": "fresh",
         "asOf": "2026-11-17",
         "reviewBy": "2027-02-15",
-        "daysOverdue": -62
+        "daysOverdue": -61
       }
     },
     "arcGap": {
@@ -570,7 +552,7 @@
         "status": "fresh",
         "asOf": "2026-12-09",
         "reviewBy": "2027-01-23",
-        "daysOverdue": -39
+        "daysOverdue": -38
       }
     },
     "selfLearning": {
@@ -585,7 +567,7 @@
         "status": "due",
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01",
-        "daysOverdue": 14
+        "daysOverdue": 15
       }
     },
     "realTimeEngagement": {
@@ -606,7 +588,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 56
+        "daysOverdue": 57
       }
     },
     "agenticAutonomyLevel": {
@@ -622,7 +604,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 56
+        "daysOverdue": 57
       }
     },
     "anthropicEconIndex": {
@@ -638,7 +620,7 @@
         "status": "stale",
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26",
-        "daysOverdue": 80
+        "daysOverdue": 81
       }
     },
     "aiIndexEconomy": {
@@ -654,7 +636,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -121
+        "daysOverdue": -120
       }
     },
     "friLeapAgi": {
@@ -670,7 +652,7 @@
         "status": "stale",
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11",
-        "daysOverdue": 126
+        "daysOverdue": 127
       }
     },
     "fliSafetyIndex": {
@@ -688,7 +670,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -31
+        "daysOverdue": -30
       }
     },
     "eciCapability": {
@@ -708,13 +690,14 @@
         "status": "due",
         "asOf": "2026-10-26",
         "reviewBy": "2026-12-10",
-        "daysOverdue": 5
+        "daysOverdue": 6
       },
       "carriedForward": true
     }
   },
   "errors": [
-    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.58, expected 125.89 — calibration invalid",
+    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.62, expected 125.89 — calibration invalid",
+    "rss FutureWatch: Request failed with status code 503",
     "eciCapability: no reading this run — carried forward the previous one (as of 2026-10-26)"
   ],
   "escalation": {
