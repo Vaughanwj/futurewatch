@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T07:50:12.781Z",
+  "generatedAt": "2026-12-16T23:18:05.115Z",
   "composite": {
-    "value": 57.7,
+    "value": 57.9,
     "coverage": 1,
     "weightByConfidence": {
       "verified": 0.27,
@@ -10,8 +10,8 @@
       "judgment": 0.385
     },
     "range": {
-      "low": 55.2,
-      "high": 60.8,
+      "low": 55.4,
+      "high": 61,
       "judgmentHalfWidth": 10,
       "method": "Published intervals (ECI, METR) plus ±10 points on judgment-scored inputs, each weighted by its share of the composite and combined in quadrature. A sensitivity range, not a statistical confidence interval."
     }
@@ -20,7 +20,7 @@
     "capability": {
       "name": "capability",
       "weight": 0.45,
-      "score": 54.6,
+      "score": 55,
       "coverage": 1,
       "indicators": [
         {
@@ -36,7 +36,7 @@
         {
           "slug": "arcGap",
           "weight": 0.2,
-          "score": 81.16735755134872
+          "score": 82.95811178325334
         },
         {
           "slug": "selfLearning",
@@ -245,37 +245,55 @@
       "link": "https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/",
       "published": "Mon, 23 Nov 2026 14:11:17 +0000",
       "feed": "Import AI"
+    },
+    {
+      "title": "PHP2Shell  Deconstructing the Threat   The Automation Noise",
+      "link": "https://www.youtube.com/watch?v=a1BAKcJ5PcA",
+      "published": "2026-10-25T21:57:28+00:00",
+      "feed": "FutureWatch"
+    },
+    {
+      "title": "Nothing left to love here. Tell the world goodbye.",
+      "link": "https://www.youtube.com/shorts/DNcNz5M2iew",
+      "published": "2026-09-08T05:00:11+00:00",
+      "feed": "FutureWatch"
+    },
+    {
+      "title": "What started out as human, transcended to divine.",
+      "link": "https://www.youtube.com/shorts/ignOaAqspHE",
+      "published": "2026-09-07T05:00:19+00:00",
+      "feed": "FutureWatch"
     }
   ],
   "sourceHealth": [
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 204,
+      "fetchMs": 316,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 5,
+      "fetchMs": 4,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 429,
+      "fetchMs": 170,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 1,
+      "fetchMs": 0,
       "indicatorCount": 7
     },
     {
       "source": "rss",
-      "ok": false,
-      "fetchMs": 666,
+      "ok": true,
+      "fetchMs": 857,
       "indicatorCount": 0
     }
   ],
@@ -471,7 +489,7 @@
             "score": 0.9684343434343434,
             "model": "GPT-6.2 Astra (max)",
             "date": "2026-11-17",
-            "rows": 354,
+            "rows": 355,
             "retired": true
           },
           {
@@ -489,7 +507,7 @@
             "score": 0.9508771929824561,
             "model": "Claude Fable 5.2 (max)",
             "date": "2026-11-09",
-            "rows": 137,
+            "rows": 140,
             "retired": true
           },
           {
@@ -518,7 +536,7 @@
       }
     },
     "arcGap": {
-      "value": 81.16735755134872,
+      "value": 82.95811178325334,
       "raw": {
         "generations": [
           {
@@ -533,10 +551,10 @@
           {
             "name": "ARC-AGI-3",
             "dataset": "Semi-Private",
-            "frontierScore": 0.8116735755134872,
+            "frontierScore": 0.8295811178325334,
             "humanScore": 1,
-            "frontierOverHuman": 0.8116735755134872,
-            "model": "Claude Fable 5.2 (XHigh)",
+            "frontierOverHuman": 0.8295811178325334,
+            "model": "GPT-6.3 Astra (Max)",
             "harness": "standard",
             "providerAdapter": {
               "score": 1,
@@ -545,14 +563,14 @@
           }
         ]
       },
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-15",
       "source": "ARC Prize leaderboard (arcprize.org/leaderboard) — ARC-AGI-2 Semi-Private, ARC-AGI-3 Standard harness",
       "confidence": "verified",
       "freshness": {
         "status": "fresh",
-        "asOf": "2026-12-09",
-        "reviewBy": "2027-01-23",
-        "daysOverdue": -38
+        "asOf": "2026-12-15",
+        "reviewBy": "2027-01-29",
+        "daysOverdue": -44
       }
     },
     "selfLearning": {
@@ -696,8 +714,7 @@
     }
   },
   "errors": [
-    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.62, expected 125.89 — calibration invalid",
-    "rss FutureWatch: Request failed with status code 503",
+    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.6, expected 125.89 — calibration invalid",
     "eciCapability: no reading this run — carried forward the previous one (as of 2026-10-26)"
   ],
   "escalation": {
