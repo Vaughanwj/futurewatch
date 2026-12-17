@@ -12,6 +12,7 @@ import { manualAdapter } from './adapters/manual-adapter.js';
 import { rssAdapter } from './adapters/rss-adapter.js';
 import { epochAdapter } from './adapters/epoch-adapter.js';
 import { arcAdapter } from './adapters/arc-adapter.js';
+import { econIndexAdapter } from './adapters/econ-index-adapter.js';
 
 const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const SNAPSHOT_PATH = path.join(DATA_DIR, 'futurewatch.json');
@@ -41,7 +42,9 @@ function rebaselineMarker(snapshot) {
 
 const pipeline = createPipeline({
   rebaselines,
-  adapters: { metr: metrAdapter, epoch: epochAdapter, arc: arcAdapter, manual: manualAdapter, rss: rssAdapter },
+  // `econ` runs after `manual` on purpose: when it reads Anthropic's data it overrides the manual
+  // anthropicEconIndex entry, and when it cannot, that entry stays as the fallback (D14).
+  adapters: { metr: metrAdapter, epoch: epochAdapter, arc: arcAdapter, manual: manualAdapter, econ: econIndexAdapter, rss: rssAdapter },
 });
 
 const previous = await readJsonOrNull(SNAPSHOT_PATH);

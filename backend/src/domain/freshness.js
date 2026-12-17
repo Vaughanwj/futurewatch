@@ -24,7 +24,7 @@ export const DUE_GRACE_DAYS = 30;
 // timestamp), so they go stale only if the feed stops updating; epochBenchmarks
 // is dated by its newest frontier result, which can legitimately sit still
 // longer.
-export const AUTOMATED_MAX_AGE_DAYS = { metrTimeHorizon: 120, eciCapability: 45, arcGap: 45, epochBenchmarks: 90 };
+export const AUTOMATED_MAX_AGE_DAYS = { metrTimeHorizon: 120, eciCapability: 45, arcGap: 45, epochBenchmarks: 90, anthropicEconIndex: 75 };
 export const DEFAULT_MAX_AGE_DAYS = 365;
 
 function parseDay(iso) {

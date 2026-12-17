@@ -133,6 +133,7 @@ The pipeline exits code 2 if the composite moves \>5 pts between runs (methodolo
 | :---- | :---- | :---- |
 | `eciCapability` | Epoch Capabilities Index, top model (replaces the manual Hendrycks score) | `adapters/epoch-adapter.js` |
 | `epochBenchmarks` | Frontier basket B-2026.2 (D13): GPQA Diamond, SWE-bench Verified, FrontierMath T1–3 v2, HLE-Diamond, SciCode, CursorBench, GDP.pdf. Epoch's archive except HLE-Diamond, which is read from the benchmark authors' page (lastexam.ai/blog/hle-diamond). A member drops out at ≥ 90% (retired) or after 120 days with no new model (dormant) | `adapters/epoch-adapter.js`, `adapters/hle-diamond-source.js` |
+| `anthropicEconIndex` | Anthropic Economic Index (D14): breadth from the newest monthly data-release page on anthropic.com, depth from the newest `labor_market_impacts` release on Hugging Face (Anthropic/EconomicIndex) weighted by BLS employment. If it cannot read both it falls back to the manual entry and the run reports `econ-index:` errors | `adapters/econ-index-adapter.js` |
 | `arcGap` | arcprize.org `evaluations.json` + `leaderboard/v3.json` (ARC-AGI-3 on the Standard harness, D6) | `adapters/arc-adapter.js` |
 | `metrTimeHorizon` | METR's quarterly capability update (metr.org, newest "capability-update" post linked from /research/; combined TH1.1 + TH2). The old sources (Epoch mirror, METR GitHub) supply only pre-GPT-4o chart points | `adapters/metr-report-source.js`, `adapters/metr-adapter.js` |
 | Capability cards | PostTrainBench, Vending-Bench 2, OSWorld, Terminal-Bench from the same Epoch archive | `adapters/capabilities/epoch-capabilities-adapter.js` |
@@ -149,10 +150,10 @@ Authoritative dates live in each entry's `reviewBy` (above); this table is the h
 
 | When | What |
 | :---- | :---- |
-| Quarterly (all last done 2026-12-17; next 2027-03) | `realTimeEngagement` scoring session (rubric D2, Vaughan signs off); `agenticAutonomyLevel`; `selfLearning` (CL-Bench); `friLeapAgi` review (forecastingresearch.substack.com, publishes ~monthly); `anthropicEconIndex` (Anthropic now publishes monthly data — `node backend/scripts/aei-depth.mjs` gives `depth`; `breadth` is in the release text). Each manual entry keeps its evidence in `scoringLog` / `reviewLog` |
+| Quarterly (all last done 2026-12-17; next 2027-03) | `realTimeEngagement` scoring session (rubric D2, Vaughan signs off); `agenticAutonomyLevel`; `selfLearning` (CL-Bench); `friLeapAgi` review (forecastingresearch.substack.com, publishes ~monthly). Each manual entry keeps its evidence in `scoringLog` / `reviewLog` |
 | Semiannual | FLI AI Safety Index (summer/winter releases). Read the scorecard TABLE for grades, not the prose — see decision D5 |
 | Annual (\~April) | Stanford AI Index economy chapter |
-| Daily (automatic) | `eciCapability`, `epochBenchmarks`, `arcGap`, `metrTimeHorizon` and the Epoch-fed capability cards — nothing to do unless the run reports an error |
+| Daily (automatic) | `eciCapability`, `epochBenchmarks`, `arcGap`, `metrTimeHorizon`, `anthropicEconIndex` and the Epoch-fed capability cards — nothing to do unless the run reports an error |
 | As evidence appears | Review qualitative AI-improvement / goal-autonomy evidence (research/capabilities-review-workflow.md) and promote to `backend/data/capabilities-manual.json` |
 
 All manual entries carry `_instructions` inside `backend/data/futurewatch-manual.json` or `backend/data/capabilities-manual.json`.  
