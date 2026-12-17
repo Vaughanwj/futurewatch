@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T05:01:40.655Z",
+  "generatedAt": "2026-12-17T05:34:56.727Z",
   "composite": {
-    "value": 59.9,
+    "value": 59.7,
     "coverage": 1,
     "weightByConfidence": {
       "verified": 0.27,
@@ -10,8 +10,8 @@
       "judgment": 0.385
     },
     "range": {
-      "low": 56.9,
-      "high": 63.5,
+      "low": 56.7,
+      "high": 63.3,
       "judgmentHalfWidth": 10,
       "method": "Published intervals (ECI, METR) plus ±10 points on judgment-scored inputs, each weighted by its share of the composite and combined in quadrature. A sensitivity range, not a statistical confidence interval."
     }
@@ -20,7 +20,7 @@
     "capability": {
       "name": "capability",
       "weight": 0.45,
-      "score": 55.5,
+      "score": 59,
       "coverage": 1,
       "indicators": [
         {
@@ -31,7 +31,7 @@
         {
           "slug": "epochBenchmarks",
           "weight": 0.2,
-          "score": 69.13553719008264
+          "score": 66.52708333333332
         },
         {
           "slug": "arcGap",
@@ -46,7 +46,7 @@
         {
           "slug": "realTimeEngagement",
           "weight": 0.2,
-          "score": 30
+          "score": 50
         }
       ]
     },
@@ -71,13 +71,13 @@
     "deployment": {
       "name": "deployment",
       "weight": 0.2,
-      "score": 35.3,
+      "score": 26.6,
       "coverage": 1,
       "indicators": [
         {
           "slug": "anthropicEconIndex",
           "weight": 0.5,
-          "score": 28.142494558940577
+          "score": 10.747092630102339
         },
         {
           "slug": "aiIndexEconomy",
@@ -231,25 +231,43 @@
       "link": "https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/",
       "published": "Mon, 23 Nov 2026 14:11:17 +0000",
       "feed": "Import AI"
+    },
+    {
+      "title": "PHP2Shell  Deconstructing the Threat   The Automation Noise",
+      "link": "https://www.youtube.com/watch?v=a1BAKcJ5PcA",
+      "published": "2026-10-25T21:57:28+00:00",
+      "feed": "FutureWatch"
+    },
+    {
+      "title": "Nothing left to love here. Tell the world goodbye.",
+      "link": "https://www.youtube.com/shorts/DNcNz5M2iew",
+      "published": "2026-09-08T05:00:11+00:00",
+      "feed": "FutureWatch"
+    },
+    {
+      "title": "What started out as human, transcended to divine.",
+      "link": "https://www.youtube.com/shorts/ignOaAqspHE",
+      "published": "2026-09-07T05:00:19+00:00",
+      "feed": "FutureWatch"
     }
   ],
   "sourceHealth": [
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1040,
+      "fetchMs": 1180,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 1,
+      "fetchMs": 426,
       "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 76,
+      "fetchMs": 309,
       "indicatorCount": 1
     },
     {
@@ -260,61 +278,20 @@
     },
     {
       "source": "rss",
-      "ok": false,
-      "fetchMs": 275,
+      "ok": true,
+      "fetchMs": 745,
       "indicatorCount": 0
     }
   ],
   "freshness": {
     "scored": {
       "total": 9,
-      "fresh": 5,
-      "due": 1,
-      "stale": 3,
+      "fresh": 9,
+      "due": 0,
+      "stale": 0,
       "unknown": 0
     },
-    "overdue": [
-      {
-        "slug": "friLeapAgi",
-        "scored": false,
-        "status": "stale",
-        "daysOverdue": 128,
-        "asOf": "2026-05-11",
-        "reviewBy": "2026-08-11"
-      },
-      {
-        "slug": "anthropicEconIndex",
-        "scored": true,
-        "status": "stale",
-        "daysOverdue": 82,
-        "asOf": "2026-06-26",
-        "reviewBy": "2026-09-26"
-      },
-      {
-        "slug": "realTimeEngagement",
-        "scored": true,
-        "status": "stale",
-        "daysOverdue": 58,
-        "asOf": "2026-07-20",
-        "reviewBy": "2026-10-20"
-      },
-      {
-        "slug": "agenticAutonomyLevel",
-        "scored": true,
-        "status": "stale",
-        "daysOverdue": 58,
-        "asOf": "2026-07-20",
-        "reviewBy": "2026-10-20"
-      },
-      {
-        "slug": "selfLearning",
-        "scored": true,
-        "status": "due",
-        "daysOverdue": 16,
-        "asOf": "2026-06-05",
-        "reviewBy": "2026-12-01"
-      }
-    ]
+    "overdue": []
   },
   "indicators": {
     "metrTimeHorizon": {
@@ -460,12 +437,14 @@
       }
     },
     "epochBenchmarks": {
-      "value": 69.13553719008264,
+      "value": 66.52708333333332,
       "raw": {
-        "basket": "B-2026.1",
+        "basket": "B-2026.2",
         "fractions": [
-          0.8347107438016529,
-          0.5479999999999999
+          0.743,
+          0.677083333333333,
+          0.677,
+          0.564
         ],
         "members": [
           {
@@ -474,8 +453,10 @@
             "score": 0.9684343434343434,
             "model": "GPT-6.2 Astra (max)",
             "date": "2026-11-17",
+            "newest": "2026-12-11",
             "rows": 355,
-            "retired": true
+            "retired": true,
+            "dormant": false
           },
           {
             "key": "swe",
@@ -483,8 +464,10 @@
             "score": 0.8347107438016529,
             "model": "Claude Opus 4.7 (max)",
             "date": "2026-04-16",
+            "newest": "2026-06-16",
             "rows": 35,
-            "retired": false
+            "retired": false,
+            "dormant": true
           },
           {
             "key": "fm",
@@ -492,32 +475,72 @@
             "score": 0.9508771929824561,
             "model": "Claude Fable 5.2 (max)",
             "date": "2026-11-09",
+            "newest": "2026-12-11",
             "rows": 140,
-            "retired": true
+            "retired": true,
+            "dormant": false
           },
           {
-            "key": "hle",
-            "label": "Humanity's Last Exam",
-            "score": 0.5479999999999999,
-            "model": "GPT 6 Astra",
-            "date": "2026-09-03",
-            "rows": 56,
-            "retired": false
+            "key": "hled",
+            "label": "HLE-Diamond",
+            "score": 0.743,
+            "model": "Claude Fable 5.2",
+            "date": "2026-11-09",
+            "newest": "2026-12-11",
+            "rows": 11,
+            "retired": false,
+            "dormant": false
+          },
+          {
+            "key": "scicode",
+            "label": "SciCode",
+            "score": 0.677083333333333,
+            "model": "Claude Fable 5.2 (Max, Default Fallback)",
+            "date": "2026-11-09",
+            "newest": "2026-11-10",
+            "rows": 242,
+            "retired": false,
+            "dormant": false
+          },
+          {
+            "key": "cursor",
+            "label": "CursorBench",
+            "score": 0.677,
+            "model": "GPT-6.3 Astra Max",
+            "date": "2026-12-11",
+            "newest": "2026-12-11",
+            "rows": 58,
+            "retired": false,
+            "dormant": false
+          },
+          {
+            "key": "gdppdf",
+            "label": "GDP.pdf",
+            "score": 0.564,
+            "model": "Gemini 4 Carbon (High reasoning)",
+            "date": "2026-11-10",
+            "newest": "2026-12-11",
+            "rows": 25,
+            "retired": false,
+            "dormant": false
           }
         ],
         "retired": [
           "GPQA Diamond",
           "FrontierMath Tiers 1–3 (v2)"
+        ],
+        "dormant": [
+          "SWE-bench Verified"
         ]
       },
-      "asOf": "2026-11-17",
-      "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — frontier basket B-2026.1",
+      "asOf": "2026-12-11",
+      "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — frontier basket B-2026.2",
       "confidence": "verified",
       "freshness": {
         "status": "fresh",
-        "asOf": "2026-11-17",
-        "reviewBy": "2027-02-15",
-        "daysOverdue": -60
+        "asOf": "2026-12-11",
+        "reviewBy": "2027-03-11",
+        "daysOverdue": -84
       }
     },
     "arcGap": {
@@ -567,31 +590,31 @@
       "source": "CL-Bench (arXiv:2606.05661) — Gain barely positive across domains",
       "confidence": "judgment",
       "freshness": {
-        "status": "due",
+        "status": "fresh",
         "asOf": "2026-06-05",
-        "reviewBy": "2026-12-01",
-        "daysOverdue": 16
+        "reviewBy": "2027-03-17",
+        "daysOverdue": -90
       }
     },
     "realTimeEngagement": {
-      "value": 30,
+      "value": 50,
       "raw": {
         "milestones": {
           "m1": 20,
           "m2": 10,
-          "m3": 0,
-          "m4": 0,
+          "m3": 10,
+          "m4": 10,
           "m5": 0
         }
       },
-      "asOf": "2026-07-20",
-      "source": "FutureWatch rubric D2 (research/anchor-tables.md); evidence: public voice-mode deployments (M1), group-chat demos (M2 partial)",
+      "asOf": "2026-12-17",
+      "source": "FutureWatch rubric D2 (research/anchor-tables.md); re-scored 2026-12-17 on: ChatGPT group chats (deployed Nov 2025); GroupMemBench (arXiv:2605.14498); EverMemBench (arXiv:2602.01313); PersistBench; PITCH, \"When Should AI Chime In?\" (arXiv:2610.25896, Oct 2026); Schumann et al., proactive scouting agents in team meetings (arXiv:2611.28009, Sep 2026)",
       "confidence": "judgment",
       "freshness": {
-        "status": "stale",
-        "asOf": "2026-07-20",
-        "reviewBy": "2026-10-20",
-        "daysOverdue": 58
+        "status": "fresh",
+        "asOf": "2026-12-17",
+        "reviewBy": "2027-03-17",
+        "daysOverdue": -90
       }
     },
     "agenticAutonomyLevel": {
@@ -600,30 +623,30 @@
         "routineLevel": "collaborator",
         "nextDemonstrated": true
       },
-      "asOf": "2026-07-20",
-      "source": "Morris et al. autonomy rubric (arXiv:2311.02462), scored on routine deployment",
+      "asOf": "2026-12-17",
+      "source": "Morris et al. autonomy rubric (arXiv:2311.02462), scored on routine deployment; re-reviewed 2026-12-17 against Anthropic, \"Measuring AI agent autonomy in practice\" (18 Feb 2026), METR Nov 2026 capability update (GPT-6 Astra ≈40 h at 50%), Anthropic Economic Index Dec 2026 report",
       "confidence": "judgment",
       "freshness": {
-        "status": "stale",
-        "asOf": "2026-07-20",
-        "reviewBy": "2026-10-20",
-        "daysOverdue": 58
+        "status": "fresh",
+        "asOf": "2026-12-17",
+        "reviewBy": "2027-03-17",
+        "daysOverdue": -90
       }
     },
     "anthropicEconIndex": {
-      "value": 28.142494558940577,
+      "value": 10.747092630102339,
       "raw": {
-        "breadth": 0.36,
-        "depth": 0.22
+        "breadth": 0.105,
+        "depth": 0.11
       },
-      "asOf": "2026-06-26",
-      "source": "Anthropic Economic Index (anthropic.com/economic-index), June 2026 report",
+      "asOf": "2026-12-15",
+      "source": "Anthropic Economic Index, December 2026 data release and \"Undercurrents\" report (15 Dec 2026). breadth = share of occupations with ≥25% of their O*NET tasks seen in Chat and Cowork conversations (10.5%, Oct 2026; anthropic.com/research/economic-index-data-release-december-2026). depth = employment-weighted mean observed exposure across occupations (0.110; labor_market_impacts/2026_12/job_exposure.csv, weighted by BLS May 2023 employment per major SOC group, both from huggingface.co/datasets/Anthropic/EconomicIndex)",
       "confidence": "provisional",
       "freshness": {
-        "status": "stale",
-        "asOf": "2026-06-26",
-        "reviewBy": "2026-09-26",
-        "daysOverdue": 82
+        "status": "fresh",
+        "asOf": "2026-12-15",
+        "reviewBy": "2027-03-15",
+        "daysOverdue": -88
       }
     },
     "aiIndexEconomy": {
@@ -652,10 +675,10 @@
       "source": "Forecasting Research Institute — LEAP panel, Wave 8 (forecastingresearch.org); cf. Samotsvety Forecasting (~28% probability of AGI by 2030)",
       "confidence": "provisional",
       "freshness": {
-        "status": "stale",
+        "status": "fresh",
         "asOf": "2026-05-11",
-        "reviewBy": "2026-08-11",
-        "daysOverdue": 128
+        "reviewBy": "2027-03-17",
+        "daysOverdue": -90
       }
     },
     "fliSafetyIndex": {
@@ -677,9 +700,7 @@
       }
     }
   },
-  "errors": [
-    "rss FutureWatch: Request failed with status code 503"
-  ],
+  "errors": [],
   "escalation": {
     "flagged": false
   },
@@ -699,6 +720,15 @@
       "note": "METR retired its original time-horizon page in September because models had saturated it. The Autonomy reading now comes from METR's November report, which pools those tasks with a new, harder suite: GPT-6 Astra at about 40 hours, against 17 hours before. The step up combines newer models (METR had measured none since April) with the new suite; it is not a one-day jump in the world. Most task times in the new suite are estimated and METR's own interval is very wide, so the reading stays provisional. METR has not yet measured models released after 22 September. “How fast” now shows METR's own published doubling time. Earlier days are not recomputed.",
       "from": 58.1,
       "to": 59.9,
+      "kind": "method-change"
+    },
+    {
+      "id": "2026-12-stale-inputs-refresh",
+      "date": "2026-12-17",
+      "title": "Stale inputs refreshed",
+      "note": "Several inputs had stopped moving and were rebuilt. The benchmark basket had stalled: SWE-bench Verified (labs stopped reporting it) and the original Humanity’s Last Exam (its authors moved to a cleaned edition, HLE-Diamond, in September) no longer received new models. The basket now averages HLE-Diamond, SciCode, CursorBench and GDP.pdf, and SWE-bench Verified is shown as stopped updating. The Anthropic Economic Index input was recomputed from Anthropic’s December data — 10.5% of occupations now have a quarter or more of their tasks in use, and AI’s employment-weighted share of work is about 11% — because its old values could not be traced to a published figure, so that input falls without the world going backwards. Real-time engagement was re-scored from 30 to 50 on new peer-reviewed group-chat and memory evidence. Agentic autonomy and self-learning were re-checked and kept. Capability rose 3.5 points and Deployment fell 8.7, which nearly cancel in the headline; none of it is a one-day change in the world. Earlier days are not recomputed.",
+      "from": 59.9,
+      "to": 59.7,
       "kind": "method-change"
     }
   ]
