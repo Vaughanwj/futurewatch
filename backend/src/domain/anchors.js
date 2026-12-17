@@ -119,13 +119,17 @@ export function normalizeSafetyGrade(letter) {
 // Epoch Capabilities Index of the top model, mapped through the two published
 // AGI-score points that Hendrycks et al. (agidefinition.ai) give for models
 // that are also anchors of the ECI itself — a straight line through
-//   GPT-4 (Mar 2023): ECI 125.89 → 27%
+//   GPT-4 (Mar 2023): ECI 121.60 → 27%
 //   GPT-5 (Aug 2025): ECI 150.00 → 57%
 // Decision D8. Extrapolates both ways and clamps to 0–100 (the line reaches
-// 100 at ECI ≈ 184.6). The two ECI anchors are verified on every fetch
-// (domain/epoch-extract.js) so a re-anchored index can't silently shift this.
+// 100 at ECI ≈ 190.7). The two ECI anchors are verified on every fetch
+// (domain/epoch-extract.js, which reads them from here) so a re-anchored index
+// can't silently shift this.
+// Re-anchored 2026-12-16 (D11): Epoch refit the index and moved GPT-4 from
+// 125.89 to 121.60 (GPT-5 stayed pinned at 150). The calibration follows the
+// models, not the old numbers: GPT-4 still maps to 27 and GPT-5 to 57.
 export const ECI_CALIBRATION = {
-  lo: { eci: 125.89, score: 27, model: 'GPT-4 (Mar 2023)' },
+  lo: { eci: 121.6, score: 27, model: 'GPT-4 (Mar 2023)' },
   hi: { eci: 150.0, score: 57, model: 'GPT-5' },
 };
 

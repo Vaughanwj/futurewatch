@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { parseCsv } from '../src/domain/csv.js';
 import {
   extractEci, extractBasket, extractMetrHorizons, frontierRow, recordSeries,
-  prettifyModelVersion, buildDisplayNames, BASKET_MEMBERS,
+  prettifyModelVersion, buildDisplayNames, BASKET_MEMBERS, ECI_ANCHOR_CHECKS,
 } from '../src/domain/epoch-extract.js';
+import { ECI_CALIBRATION } from '../src/domain/anchors.js';
 import { fetchEpochArchive, createCachedEpochFetcher } from '../src/adapters/epoch-source.js';
 import { createEpochAdapter, EPOCH_MAX_DATA_AGE_DAYS } from '../src/adapters/epoch-adapter.js';
 import { createEpochCapabilitiesAdapter } from '../src/adapters/capabilities/epoch-capabilities-adapter.js';
@@ -63,6 +64,19 @@ test('REGRESSION GUARD: extractEci refuses when Epoch re-anchors the index (cali
   const r = extractEci(eciRows({ gpt5: 100 }));
   assert.equal(r.eci, null);
   assert.ok(r.errors.some((e) => e.includes('re-anchored') && e.includes('GPT-5')), r.errors.join('|'));
+});
+
+test('REGRESSION GUARD: the pre-refit GPT-4 value (125.89) is now refused — the guard follows ECI_CALIBRATION', () => {
+  const r = extractEci(eciRows({ gpt4: 125.89 }));
+  assert.equal(r.eci, null);
+  assert.ok(r.errors.some((e) => e.includes('re-anchored') && e.includes('GPT-4')), r.errors.join('|'));
+});
+
+test('the extractor checks exactly the anchors the calibration is defined on (single source of truth)', () => {
+  assert.deepEqual(
+    ECI_ANCHOR_CHECKS.map((a) => [a.name, a.eci]),
+    [[ECI_CALIBRATION.hi.model, ECI_CALIBRATION.hi.eci], [ECI_CALIBRATION.lo.model, ECI_CALIBRATION.lo.eci]],
+  );
 });
 
 test('extractEci refuses when an anchor model disappears from the table', () => {

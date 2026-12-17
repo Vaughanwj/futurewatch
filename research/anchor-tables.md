@@ -22,13 +22,13 @@ Date: 2026-07-20
 
 Source: Epoch AI Capabilities Index (epoch.ai/benchmarks, CC-BY 4.0; `epoch_capabilities_index/eci_scores.csv` in the daily archive). Value = ECI of the top model.
 
-The ECI is an open scale pinned by Epoch at GPT-5 = 150 and GPT-4 (Mar 2023) = 125.89. We map it to the 0–100 scale by a straight line through the two AGI-score points that Hendrycks et al. (agidefinition.ai, arXiv:2510.18212) published for those same two models:
+The ECI is an open scale pinned by Epoch at GPT-5 = 150; GPT-4 (Mar 2023) is a fitted point (125.89 until Epoch's refit, **121.6 since** — see D11). We map it to the 0–100 scale by a straight line through the two AGI-score points that Hendrycks et al. (agidefinition.ai, arXiv:2510.18212) published for those same two models:
 
 | Anchor | ECI | Score |
 | --- | --- | --- |
-| GPT-4 (Mar 2023) — Hendrycks et al. 27% | 125.89 | 27 |
+| GPT-4 (Mar 2023) — Hendrycks et al. 27% | 121.60 | 27 |
 | GPT-5 (Aug 2025) — Hendrycks et al. 57% | 150.00 | 57 |
-| Extrapolation | slope 1.244 score-pts per ECI pt; clamp 0–100; reaches 100 at ECI ≈ 184.6 | |
+| Extrapolation | slope 1.056 score-pts per ECI pt; clamp 0–100; reaches 100 at ECI ≈ 190.7 | |
 
 Provisional current: **78.6** (Claude Opus 5.5, ECI 167.35, 2026-09-22).
 Challenge points: (1) the line is extrapolated beyond its two anchor points — the further ECI runs past 150, the more this is Epoch's scale wearing Hendrycks's units; (2) it overlaps with `epochBenchmarks` (ECI is built partly from the same benchmarks), so capability is partly double-counted; (3) a re-anchoring of the ECI by Epoch would silently change the mapping — the adapter verifies both anchor values on every fetch and refuses the reading if they move. The old manual entry is kept under `_retired_hendrycksAgiScore` in futurewatch-manual.json.
@@ -201,3 +201,4 @@ Note this lands *lower* than the mockup's illustrative 61 and lower than Hendryc
 5. P2 internal split (timeHorizon 70% / autonomyLevel 30%) `[J]`.
 | D9 | 2026-10-02 | Tier 1 adapters built. METR horizons now come from Epoch's mirror of METR's published numbers (p50/p80/CI), with METR's GitHub runs as fallback; automated inputs that return nothing are **carried forward** from the previous snapshot with their original `asOf` (never silently dropped — that would renormalize the composite) plus an error line. Local dry run against live data: composite 48.0 → 57.0 (capability 53.0, autonomy 74.6, deployment 35.3). Exceeds the 5-pt escalation gate, so publishing needs the labeled re-baseline (D7) | Claude; published as the declared re-baseline (D7) |
 | D10 | 2026-10-26 | Outside review (Many Minds) acted on. (a) Basket ratchet implemented as above: composite 57.2 → 56.1, capability 53.4 → 50.9; history recomputed on the same basis (`config/history-backfill.json` now runs to 2026-10-25; originally published values kept as `published`). (b) The composite now publishes `weightByConfidence` (38.5% of weight on judgment-scored inputs) and a **plausible range** (53.6–59.2 at launch of this change): published intervals for ECI and METR, ±10 points on judgment inputs, combined in quadrature — a sensitivity range, explicitly not a statistical CI (`domain/uncertainty.js`). (c) METR reading above its own 16 h ceiling is labelled provisional. (d) Declined: splitting the re-baseline note into steps; a verified-only view | Vaughan (decisions on 1, 2, 3, 4) |
+| D11 | 2026-12-16 | **ECI re-anchored.** Epoch refit the Capabilities Index and moved GPT-4 (Mar 2023) from 125.89 to 121.6 (GPT-5 stayed pinned at 150). The anchor guard refused every reading from 27 Oct on and the previous reading was carried forward (about 51 days, flagged and aged honestly). The calibration now runs through GPT-4 = 121.6 → 27 and GPT-5 = 150 → 57, so each model keeps its Hendrycks et al. score; the alternative of holding 125.89 would have silently re-labelled GPT-4 as ≈24. Effect on the headline: ECI 80.7 (carried, old scale) → 83.5 (GPT-6.3 Astra, 175.08), about +0.25 composite. Guard now reads its anchors from `ECI_CALIBRATION` (single source). Published history is not rewritten: the backfill predates the refit and was built on the old table and old calibration consistently | Claude, at user request |

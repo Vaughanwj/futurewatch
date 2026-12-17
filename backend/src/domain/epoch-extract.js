@@ -10,16 +10,19 @@
  * published composite with no visible cause.
  */
 
+import { ECI_CALIBRATION } from './anchors.js';
+
 export const DAY_MS = 86400000;
 
 // ── ECI anchors ──────────────────────────────────────────────────────────────
-// Epoch pins its index so GPT-5 = 150 and GPT-4 (Mar 2023) = 125.89. The
-// FutureWatch calibration (anchors.js normalizeEciCapability) is defined
-// against those two points; if Epoch ever re-anchors, the mapping would be
-// silently wrong, so the extractor verifies them and refuses on drift.
+// Epoch pins its index at GPT-5 = 150; GPT-4 (Mar 2023) is a fitted value
+// (125.89 until Epoch's refit, 121.6 since). The FutureWatch calibration
+// (anchors.js ECI_CALIBRATION) is defined against those two points; if Epoch
+// moves either, the mapping would be silently wrong, so the extractor
+// verifies them against the calibration itself and refuses on drift.
 export const ECI_ANCHOR_CHECKS = [
-  { name: 'GPT-5', eci: 150.0 },
-  { name: 'GPT-4 (Mar 2023)', eci: 125.89 },
+  { name: ECI_CALIBRATION.hi.model, eci: ECI_CALIBRATION.hi.eci },
+  { name: ECI_CALIBRATION.lo.model, eci: ECI_CALIBRATION.lo.eci },
 ];
 const ECI_ANCHOR_TOLERANCE = 0.5;
 

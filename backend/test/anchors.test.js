@@ -32,10 +32,12 @@ test('autonomy level rubric', () => {
   assert.equal(normalizeAutonomyLevel('wizard'), null);
 });
 
-test('eciCapability: two-point line through GPT-4 (125.89→27) and GPT-5 (150→57), clamped', () => {
-  assert.ok(Math.abs(normalizeEciCapability(125.89) - 27) < 1e-9);
+test('eciCapability: two-point line through GPT-4 (121.6→27) and GPT-5 (150→57), clamped', () => {
+  assert.ok(Math.abs(normalizeEciCapability(121.6) - 27) < 1e-9);
   assert.ok(Math.abs(normalizeEciCapability(150) - 57) < 1e-9);
-  assert.ok(Math.abs(normalizeEciCapability(167.35) - 78.59) < 0.01); // Claude Opus 5.5, Sep 2026
+  assert.ok(Math.abs(normalizeEciCapability(167.35) - 75.32) < 0.05); // Claude Opus 5.5, Sep 2026
+  assert.ok(Math.abs(normalizeEciCapability(175.08) - 83.5) < 0.05); // GPT-6.3 Astra, Dec 2026
+  assert.ok(Math.abs(normalizeEciCapability(190.7) - 100) < 0.05); // the line reaches 100 here
   assert.equal(normalizeEciCapability(300), 100);
   assert.equal(normalizeEciCapability(0), 0);
   assert.equal(normalizeEciCapability(undefined), null);

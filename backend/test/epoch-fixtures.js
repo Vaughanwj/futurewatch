@@ -23,7 +23,7 @@ export function scoreRows(n, top, { scoreCol = 'mean_score', extra = {} } = {}) 
   }));
 }
 
-export function eciRows({ gpt5 = 150.0, gpt4 = 125.89, top = 167.35, n = 60 } = {}) {
+export function eciRows({ gpt5 = 150.0, gpt4 = 121.6, top = 167.35, n = 60 } = {}) {
   const rows = Array.from({ length: n }, (_, i) => ({
     Model: `Filler ${i}`,
     'Display name': `Filler ${i}`,
