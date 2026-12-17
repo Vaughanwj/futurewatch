@@ -5,6 +5,8 @@ import { parseReleaseDates, fetchMetrSource, findUndatedModels } from '../src/ad
 // The Epoch mirror is the preferred source; these tests exercise the GitHub
 // refit path, so they switch the mirror off (and never touch the network).
 const noMirror = async () => ({ horizons: [], errors: [] });
+// METR's own report is a separate source (metr-report.test.js); these tests never reach for it.
+const noReport = async () => ({ report: null, errors: [] });
 
 // ── fixtures in METR's real file shapes ──────────────────────────────────
 
@@ -67,7 +69,7 @@ test('REGRESSION: a model listed only as "(Inspect)" in release_dates reaches th
     runsFor('Claude Opus 4.5 (Inspect)', 290),
     runsFor('Claude Opus 4.6 (Inspect)', 720),
   ].join('\n');
-  const { series, models, errors } = await fetchMetrSource({ getText: stubGetText({ runs }), getHorizons: noMirror });
+  const { series, models, errors } = await fetchMetrSource({ getText: stubGetText({ runs }), getHorizons: noMirror, getReport: noReport });
 
   assert.deepEqual(errors, []);
   assert.ok(models.every((m) => m.releaseDate), 'every fitted model should have a date');
@@ -77,7 +79,7 @@ test('REGRESSION: a model listed only as "(Inspect)" in release_dates reaches th
 
 test('a fitted model with no release date is surfaced as an error, not dropped silently', async () => {
   const runs = [runsFor('GPT-5.2', 350), runsFor('Mystery Model (Inspect)', 900)].join('\n');
-  const { series, errors } = await fetchMetrSource({ getText: stubGetText({ runs }), getHorizons: noMirror });
+  const { series, errors } = await fetchMetrSource({ getText: stubGetText({ runs }), getHorizons: noMirror, getReport: noReport });
 
   assert.ok(errors.some((e) => e.includes('no release date') && e.includes('Mystery Model')), `errors: ${errors}`);
   assert.ok(!series.some((p) => p.alias === 'Mystery Model'));
@@ -85,14 +87,14 @@ test('a fitted model with no release date is surfaced as an error, not dropped s
 
 test('the human baseline rows are neither a model nor a warning', async () => {
   const runs = [runsFor('GPT-5.2', 350), runsFor('human', 100)].join('\n');
-  const { models, errors } = await fetchMetrSource({ getText: stubGetText({ runs }), getHorizons: noMirror });
+  const { models, errors } = await fetchMetrSource({ getText: stubGetText({ runs }), getHorizons: noMirror, getReport: noReport });
   assert.ok(!models.some((m) => m.alias === 'human'));
   assert.deepEqual(errors, []);
 });
 
 test('if the dates file itself fails, report that once instead of flagging every model undated', async () => {
   const runs = runsFor('GPT-5.2', 350);
-  const { errors } = await fetchMetrSource({ getText: stubGetText({ runs, dates: null }), getHorizons: noMirror });
+  const { errors } = await fetchMetrSource({ getText: stubGetText({ runs, dates: null }), getHorizons: noMirror, getReport: noReport });
   assert.equal(errors.length, 1);
   assert.ok(errors[0].includes('release_dates'));
 });
@@ -102,24 +104,4 @@ test('findUndatedModels lists only models without a date', () => {
     findUndatedModels([{ alias: 'a', releaseDate: '2025-01-01' }, { alias: 'b', releaseDate: null }]),
     ['b']
   );
-});
-
-// ── confidence label (outside review, 2026-10) ────────────────────────────
-
-import { createMetrAdapter } from '../src/adapters/metr-adapter.js';
-
-const sourceWith = (p50) => async () => ({
-  models: [{ alias: 'm', p50Minutes: p50, releaseDate: '2026-04-07' }],
-  series: [{ date: '2026-04-07', value: p50, alias: 'm' }],
-  suite: 'stub',
-  errors: [],
-});
-
-test('a reading above METR\'s own 16-hour reliability ceiling is flagged and labelled provisional, not verified', async () => {
-  const above = (await createMetrAdapter({ fetchSource: sourceWith(1045) }).fetch()).indicators.metrTimeHorizon;
-  assert.equal(above.raw.aboveSuiteCeiling, true);
-  assert.equal(above.confidence, 'provisional');
-  const below = (await createMetrAdapter({ fetchSource: sourceWith(719) }).fetch()).indicators.metrTimeHorizon;
-  assert.equal(below.raw.aboveSuiteCeiling, false);
-  assert.equal(below.confidence, 'verified');
 });

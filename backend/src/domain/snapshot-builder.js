@@ -85,11 +85,19 @@ export function buildSnapshot({ results, carried = null, now = new Date() }) {
   composite.range = compositeRange(composite.value, pillars, merged);
 
   // Trajectory metadata (D3: displayed, not blended)
-  const series = merged.metrTimeHorizon?.raw?.frontierSeries ?? [];
+  const metrRaw = merged.metrTimeHorizon?.raw;
+  const series = metrRaw?.frontierSeries ?? [];
   const trajectory = {
     frontierSeries: series,
+    // Our own fit over the spliced series — kept as the fallback for the page.
     metrDoublingDaysSince2023: doublingTimeDays(series, '2023-01-01'),
     metrDoublingDaysAll: doublingTimeDays(series),
+    // METR's published doubling time (with its 95% interval) on the combined
+    // suite; the page prefers it over our own fit. Null on carried readings
+    // that predate it.
+    metrDoubling: metrRaw?.doubling ?? null,
+    // Where the series switches from METR's older suites to the combined one.
+    suiteSeam: metrRaw?.seamDate ?? null,
   };
 
   const leapRaw = merged.friLeapAgi?.raw;

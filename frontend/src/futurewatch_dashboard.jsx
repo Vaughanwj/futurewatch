@@ -66,11 +66,11 @@ const TIPS = {
   whatsLeft:
     'The three lowest-scoring capability measures right now — the plainest statement of what separates today’s AI from the AGI line. These update automatically as the data moves.',
   howFast:
-    'How quickly the unsupervised-work horizon doubles, from METR’s published data. The horizon is the longest task (in human working time) the best AI completes with 50% reliability.',
+    'How quickly the unsupervised-work horizon doubles, as published by METR for its frontier models, with METR’s own 95% interval. The horizon is the longest task (in human working time) the best AI completes with 50% reliability.',
   forecasters:
     'Median predictions from the Forecasting Research Institute’s LEAP panel of experts and superforecasters. This is expectation, not measurement — it never enters the meter.',
   road:
-    'Each dot is a new record: the longest task, measured in the time it takes a skilled human, that the best AI of the day could complete unsupervised at 50% reliability. Log scale — each gridline is a multiple of the one below.',
+    'Each dot is a new record: the longest task, measured in the time it takes a skilled human, that the best AI of the day could complete unsupervised at 50% reliability. Log scale — each gridline is a multiple of the one below. METR retired its original task suite in 2026 because models had saturated it; from the dashed line on, the points come from its November 2026 report, which pools those tasks with a harder suite. The two agree where they meet.',
   trend:
     'The composite reading day by day since launch. Dashed = reconstructed: on 2 October several inputs were switched from hand-entered values to live feeds, so earlier days were recomputed from results dated on or before each day, on the same basis. The faint grey line is what was actually published back then. Hand-scored inputs are held at their current values.',
   divergence:
@@ -100,7 +100,7 @@ const TIPS = {
   realTimeEngagement:
     'Our own five-milestone rubric for live, multi-person interaction: real-time voice, group conversation, unprompted contributions, remembering people across sessions, and holding a valued role in a human group for weeks. Criteria published in the repo.',
   metrTimeHorizon:
-    'The longest task — in human working time — the best AI completes unsupervised with 50% reliability (METR). Log scale from ~4 seconds (GPT-2, 2019) to one working month, the point we treat as the autonomy Rubicon. METR itself says measurements above 16 hours are unreliable with its current task suite, so the current reading is marked provisional.',
+    'The longest task — in human working time — the best AI completes unsupervised with 50% reliability (METR). Log scale from ~4 seconds (GPT-2, 2019) to one working month, the point we treat as the autonomy Rubicon. The reading is from METR’s November 2026 capability update, which pools its original tasks with a newer, harder suite (the old one was saturated). Most task times in the new suite are estimates rather than timed human attempts, and METR’s own interval around the top reading is very wide, so it is marked provisional. METR has not measured the newest models yet.',
   agenticAutonomyLevel:
     'How independently AI routinely operates in real deployments, on DeepMind’s published ladder: tool → consultant → collaborator → expert → autonomous agent.',
   anthropicEconIndex:
@@ -328,16 +328,16 @@ function Hero({ snapshot }) {
 const REBASELINE_NOTE_DAYS = 90;
 
 function RebaselineNote({ rebaselines }) {
-  const latest = (rebaselines ?? []).at(-1);
-  if (!latest) return null;
-  const ageDays = (Date.now() - Date.parse(latest.date)) / 86400000;
-  if (!(ageDays <= REBASELINE_NOTE_DAYS)) return null;
-  return (
-    <div style={{ fontFamily: sans, fontSize: '0.74rem', color: C.textDim, marginTop: 12, lineHeight: 1.5 }}>
-      <span style={{ fontFamily: mono, color: C.blue }}>◆ {fmtDay(latest.date)} · re-baselined {fmt1(latest.from)} → {fmt1(latest.to)}.</span>{' '}
-      {latest.note}
+  const recent = (rebaselines ?? []).filter((r) => (Date.now() - Date.parse(r.date)) / 86400000 <= REBASELINE_NOTE_DAYS);
+  if (recent.length === 0) return null;
+  return recent.map((r) => (
+    <div key={r.id} style={{ fontFamily: sans, fontSize: '0.74rem', color: C.textDim, marginTop: 12, lineHeight: 1.5 }}>
+      <span style={{ fontFamily: mono, color: C.blue }}>
+        ◆ {fmtDay(r.date)} · {r.kind === 'method-change' ? 'method change' : 're-baselined'} {fmt1(r.from)} → {fmt1(r.to)}.
+      </span>{' '}
+      {r.note}
     </div>
-  );
+  ));
 }
 
 // ── Triptych ─────────────────────────────────────────────────────────────────
@@ -370,8 +370,13 @@ function WhatsLeft({ snapshot }) {
 }
 
 function HowFast({ snapshot }) {
-  const doubling = fmtDoubling(snapshot.trajectory?.metrDoublingDaysSince2023);
+  // METR's own published doubling time when we have it; our fit over the series otherwise.
+  const published = snapshot.trajectory?.metrDoubling;
+  const doubling = Number.isFinite(published?.months)
+    ? `~${published.months.toFixed(1)} months`
+    : fmtDoubling(snapshot.trajectory?.metrDoublingDaysSince2023);
   const frontier = snapshot.indicators?.metrTimeHorizon?.raw;
+  const through = frontier?.measuredThrough;
   return (
     <Panel>
       <PanelTitle tip={TIPS.howFast}>How fast</PanelTitle>
@@ -379,9 +384,13 @@ function HowFast({ snapshot }) {
       <div style={{ fontFamily: sans, fontSize: '0.82rem', color: C.textDim, marginTop: 6, lineHeight: 1.45 }}>
         to double how long AI can work unsupervised
         {frontier?.p50Minutes ? <> — currently {humanizeMinutes(frontier.p50Minutes)}</> : null}
+        {Number.isFinite(published?.ciLowMonths) && Number.isFinite(published?.ciHighMonths)
+          ? <> (METR’s 95% interval: {published.ciLowMonths.toFixed(1)}–{published.ciHighMonths.toFixed(1)} months)</>
+          : null}
       </div>
       <div style={{ fontFamily: mono, fontSize: '0.68rem', color: C.textLow, marginTop: 10 }}>
         METR 50% time horizon{frontier?.suite ? ` · ${frontier.suite}` : ''}
+        {through?.model && through?.date ? <><br />measured through {through.model}, {fmtDay(through.date)}</> : null}
       </div>
     </Panel>
   );
@@ -445,11 +454,17 @@ function RoadChart({ snapshot }) {
     const toY = (y) => H - padBottom - ((y - yMin) / (yMax - yMin || 1)) * (H - padBottom - padTop);
 
     const points = series.map((p, i) => ({ x: toX(p.date), y: toY(ys[i]), alias: p.alias }));
+    // where METR's original task suites hand over to its November 2026 report
+    const seam = snapshot.trajectory?.suiteSeam;
+    const seamX = seam && Date.parse(seam) > t0 && Date.parse(seam) < t1 ? toX(seam) : null;
     const line = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
     const gridlines = GRID_ANCHORS
       .map((g) => ({ ...g, y: toY(Math.log2(g.min)) }))
-      .filter((g) => g.y >= padTop - 2 && g.y <= H - padBottom + 2);
+      .filter((g) => g.y >= padTop - 2 && g.y <= H - padBottom + 2)
+      // as the axis grows taller in log terms the labels crowd: keep one only if it clears the one below
+      .sort((a, b) => b.y - a.y)
+      .reduce((kept, g) => (kept.length === 0 || kept[kept.length - 1].y - g.y >= 12 ? [...kept, g] : kept), []);
 
     // Callout the single biggest jump between consecutive releases, plus the
     // current frontier — everything else stays an unlabeled vertex.
@@ -462,13 +477,13 @@ function RoadChart({ snapshot }) {
     const callouts = jumpIdx === lastIdx ? [lastIdx] : [jumpIdx, lastIdx];
 
     return {
-      W, H, line, points, gridlines, callouts,
+      W, H, line, points, gridlines, callouts, seamX, padTop, padBottom,
       firstYear: new Date(series[0].date).getFullYear(),
     };
   }, [series]);
 
   if (!chart) return null;
-  const { W, H, line, points, gridlines, callouts, firstYear } = chart;
+  const { W, H, line, points, gridlines, callouts, firstYear, seamX, padTop, padBottom } = chart;
   const last = points[points.length - 1];
   return (
     <Panel>
@@ -480,6 +495,12 @@ function RoadChart({ snapshot }) {
             <text x={W - 4} y={g.y - 3} fill={C.textLow} fontSize="8" fontFamily={mono} textAnchor="end">{g.label}</text>
           </g>
         ))}
+        {seamX !== null ? (
+          <g>
+            <line x1={seamX} y1={padTop} x2={seamX} y2={H - padBottom} stroke={C.textLow} strokeWidth="1" strokeDasharray="3 3" />
+            <text x={seamX + 4} y={padTop - 5} fill={C.textLow} fontSize="8" fontFamily={mono}>harder suite added →</text>
+          </g>
+        ) : null}
         <polyline points={line} fill="none" stroke={C.blue} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
         {points.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r={i === points.length - 1 ? 4 : 2} fill={i === points.length - 1 ? C.orange : C.blue} />
@@ -501,7 +522,8 @@ function RoadChart({ snapshot }) {
         <text x={W - 10} y={H - 4} fill={C.textLow} fontSize="9" fontFamily={mono} textAnchor="end">now</text>
       </svg>
       <div style={{ fontFamily: sans, fontSize: '0.75rem', color: C.textLow, marginTop: 6 }}>
-        Each point is a frontier model's 50% time horizon at release, since METR's earliest covered model ({points[0].alias}, {firstYear}). Source: METR (public data).
+        Each point is a frontier model's 50% time horizon at release, since METR's earliest covered model ({points[0].alias}, {firstYear}).
+        {seamX !== null ? ' Left of the dashed line: METR’s original task suites. Right of it: METR’s November 2026 report, which pools them with a harder suite (the two agree where they meet, at about 7 minutes).' : ''} Source: METR (public data).
       </div>
     </Panel>
   );
@@ -534,7 +556,7 @@ function TrendChart({ history, rebaselines }) {
     for (let v = lo; v <= hi; v += 5) ticks.push(v);
     const marks = (rebaselines ?? [])
       .filter((r) => Date.parse(r.date) >= t0 && Date.parse(r.date) <= t1)
-      .map((r) => ({ x: x(r.date), label: 're-baselined' }));
+      .map((r) => ({ x: x(r.date), label: r.kind === 'method-change' ? 'method change' : 're-baselined' }));
     const last = pts[pts.length - 1];
     return {
       W, H, pad, ticks, y, marks,

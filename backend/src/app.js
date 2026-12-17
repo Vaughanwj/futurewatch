@@ -36,6 +36,7 @@ export function createPipeline({ adapters, now = () => new Date(), rebaselines =
       // (config/rebaselines.json) — see domain/rebaseline.js.
       const resolved = resolveRebaseline({
         declared: rebaselines, previous: previousSnapshot, escalation, generatedAt: snapshot.generatedAt,
+        previousValue: Number.isFinite(prev) ? prev : null, currentValue: Number.isFinite(curr) ? curr : null,
       });
       snapshot.escalation = resolved.escalation;
       snapshot.rebaselines = resolved.rebaselines;

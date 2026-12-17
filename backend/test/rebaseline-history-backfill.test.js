@@ -39,6 +39,46 @@ test('an unflagged run does not consume the declaration, and earlier rebaselines
   assert.deepEqual(r.rebaselines, [{ id: 'old' }]);
 });
 
+// ── declared method changes (D12): small steps are explained too ─────────
+
+const METHOD = [{ id: 'm1', kind: 'method-change', date: '2026-12-17', windowDays: 14, title: 'METR rebuilt', note: 'new suite' }];
+
+test('a declared method change is recorded without any escalation — once, inside its window', () => {
+  const args = { declared: METHOD, escalation: { flagged: false }, previousValue: 58.1, currentValue: 59.9 };
+  const r = resolveRebaseline({ ...args, previous: { rebaselines: [{ id: 'old' }] }, generatedAt: '2026-12-17T17:00:00Z' });
+  assert.deepEqual(r.escalation, { flagged: false });
+  assert.deepEqual(r.rebaselines.map((x) => [x.id, x.kind ?? null, x.from, x.to, x.date]), [['old', null, undefined, undefined, undefined], ['m1', 'method-change', 58.1, 59.9, '2026-12-17']]);
+
+  const again = resolveRebaseline({ ...args, previous: { rebaselines: r.rebaselines }, generatedAt: '2026-12-18T17:00:00Z' });
+  assert.equal(again.rebaselines.length, 2, 'single use');
+
+  assert.equal(resolveRebaseline({ ...args, previous: null, generatedAt: '2027-02-01T00:00:00Z' }).rebaselines.length, 0, 'expired');
+  assert.equal(resolveRebaseline({ ...args, previous: null, generatedAt: '2026-12-16T00:00:00Z' }).rebaselines.length, 0, 'not yet active');
+});
+
+test('an ordinary declared re-baseline is still NOT consumed by an unflagged run (only method changes are)', () => {
+  const r = resolveRebaseline({ declared: DECL, previous: null, escalation: { flagged: false }, generatedAt: '2026-10-03T00:00:00Z', previousValue: 1, currentValue: 2 });
+  assert.deepEqual(r.rebaselines, []);
+});
+
+test('PIPELINE: a method change moving the headline < 5 points is recorded and does not escalate', async () => {
+  const adapter = {
+    async fetch() {
+      return {
+        indicators: { agenticAutonomyLevel: { value: null, raw: { routineLevel: 'agent', nextDemonstrated: true }, asOf: '2026-12-17', source: 's', confidence: 'judgment' } },
+        fetchMs: 1, errors: [],
+      };
+    },
+  };
+  const now = () => new Date('2026-12-17T12:00:00Z');
+  const snap = await createPipeline({ adapters: { a: adapter }, now, rebaselines: METHOD }).run({ composite: { value: 97 } });
+  assert.equal(snap.escalation.flagged, false);
+  assert.equal(snap.rebaselines.length, 1);
+  assert.equal(snap.rebaselines[0].id, 'm1');
+  assert.equal(snap.rebaselines[0].from, 97);
+  assert.equal(snap.rebaselines[0].to, snap.composite.value);
+});
+
 test('PIPELINE: declared re-baseline is accepted once and recorded; an undeclared jump still escalates', async () => {
   const adapter = {
     async fetch() {

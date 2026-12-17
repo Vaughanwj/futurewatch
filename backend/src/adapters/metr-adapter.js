@@ -1,26 +1,32 @@
 /**
- * METR adapter — fetches runs.jsonl + release_dates.yaml from
- * METR/eval-analysis-public and computes the frontier 50% time horizon.
- * Primary source verified 2026-07-20 (see research/framework-survey.md).
+ * METR adapter — the frontier 50% time horizon, from METR's own reports.
+ *
+ * Scored reading (since 2026-12-17, decision D12): METR's quarterly capability
+ * update, combined TH1.1 + TH2 suite (adapters/metr-report-source.js). METR
+ * stopped updating its TH1.1 page on 2026-09-08 because models had saturated
+ * that suite, so the old sources below can no longer produce a current reading:
+ *   - Epoch's mirror of METR's published horizons (frozen at 2026-04-07), and
+ *   - runs.jsonl + release_dates.yaml from METR/eval-analysis-public
+ *     (last gained a model 2026-03-06).
+ * They remain only to supply the pre-GPT-4o stretch of the road chart, where the
+ * old and new suites agree (GPT-4o: 7.0 vs 7.1 min), and as the Four
+ * Capabilities Watch's fallback. See research/anchor-tables.md.
  *
  * Returns raw values; normalization happens in domain (anchors.js).
  *
- * fetchMetrSource() is the shared fetch+fit step — both this adapter (the
+ * fetchMetrSource() is the shared fetch step — both this adapter (the
  * road-chart/scored metrTimeHorizon indicator) and metr-capabilities-adapter
  * (the Four Capabilities Watch operational_autonomy observations) need the
- * same underlying model fits and must not issue duplicate network requests
- * for the same two files.
+ * same underlying data and must not issue duplicate network requests.
  */
 import axios from 'axios';
 import { fitP50Horizon, frontierSeries, mergeModels } from '../domain/metr-fit.js';
 import { getEpochArchive } from './epoch-source.js';
+import { fetchMetrReport } from './metr-report-source.js';
 import { extractMetrHorizons, buildDisplayNames } from '../domain/epoch-extract.js';
 
-// METR's own caveat, verbatim from metr.org/time-horizons: "Measurements above
-// 16 hrs are unreliable with our current task suite." Surfaced on the indicator
-// (aboveSuiteCeiling) and its confidence label is downgraded to 'provisional';
-// the value itself is not clipped.
-export const METR_SUITE_CEILING_MINUTES = 16 * 60;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 
 const BASE = 'https://raw.githubusercontent.com/METR/eval-analysis-public/main';
 // TH1.1 is the primary suite; TH1.0 supplements with legacy models (GPT-2,
@@ -124,6 +130,7 @@ export async function defaultGetHorizons() {
  * Source preference: the Epoch mirror of METR's published horizons; if that
  * is unreachable, METR's GitHub runs refit locally (older, but independent).
  *
+ * The pre-report sources only; fetchMetrSource() below adds METR's report on top.
  * @param {{getText?: (url: string) => Promise<string>,
  *          getHorizons?: () => Promise<{horizons: object[], errors: string[]}>}} [deps]
  *   injectable fetchers so tests can run against fixtures with no network.
@@ -132,7 +139,7 @@ export async function defaultGetHorizons() {
  * derive horizons at success rates other than 50% without refetching or
  * refitting.
  */
-export async function fetchMetrSource({ getText = defaultGetText, getHorizons = defaultGetHorizons } = {}) {
+async function fetchLegacySource({ getText = defaultGetText, getHorizons = defaultGetHorizons } = {}) {
   const errors = [];
 
   let mirror = { horizons: [], errors: [] };
@@ -195,19 +202,82 @@ export async function fetchMetrSource({ getText = defaultGetText, getHorizons = 
   return { models, series, suite, errors };
 }
 
+async function defaultGetReport() {
+  return fetchMetrReport();
+}
+
+/**
+ * Everything METR publishes that the meter uses, on one timeline.
+ *
+ * With METR's report available the series is: pre-report models from the old
+ * suites (up to, not including, the report's first model — GPT-4o, where both
+ * suites agree), then the report's combined TH1.1 + TH2 horizons. `report` is
+ * set only in that case; without it the result is the old sources alone, which
+ * stop at 2026-04-07 and must not be scored as if they were current.
+ *
+ * @param {{getText?:Function, getHorizons?:Function, getReport?:()=>Promise<{report:object|null, errors:string[]}>}} [deps]
+ * @returns {Promise<{models: object[], series: object[], suite: string|null, errors: string[], report?: object}>}
+ */
+export async function fetchMetrSource({ getText, getHorizons, getReport = defaultGetReport } = {}) {
+  const safeReport = async () => {
+    try {
+      return await getReport();
+    } catch (err) {
+      return { report: null, errors: [`metr: capability report failed: ${err.message}`] };
+    }
+  };
+  const [legacy, rep] = await Promise.all([fetchLegacySource({ getText, getHorizons }), safeReport()]);
+
+  if (!rep.report) {
+    return { ...legacy, errors: [...rep.errors, ...legacy.errors] };
+  }
+
+  const r = rep.report;
+  const seamDate = r.models.reduce((d, m) => (m.releaseDate < d ? m.releaseDate : d), '9999-12-31');
+  const earlier = legacy.models.filter((m) => m.releaseDate && m.releaseDate < seamDate);
+  const suiteLabel = `TH1.1 + TH2, METR ${monthYear(r.reportDate)}`;
+  const reportModels = r.models.map((m) => ({
+    alias: m.alias,
+    releaseDate: m.releaseDate,
+    p50Minutes: m.p50Minutes,
+    p80Minutes: null, // the combined-suite figure publishes 50% horizons only
+    ciLow: m.ciLow,
+    ciHigh: m.ciHigh,
+    a: null, b: null, n: null,
+    suite: 'TH1.1 + TH2',
+  }));
+  const models = [...earlier, ...reportModels];
+  return {
+    models,
+    series: frontierSeries(models),
+    suite: suiteLabel,
+    errors: [...rep.errors, ...legacy.errors],
+    report: { ...r, seamDate, suiteLabel },
+  };
+}
+
 export function createMetrAdapter({ fetchSource = fetchMetrSource } = {}) {
   return {
     async fetch() {
       const t0 = Date.now();
-      const { series, models, suite, errors } = await fetchSource();
+      const { series, models, suite, errors, report } = await fetchSource();
       const frontier = series.length > 0 ? series[series.length - 1] : null;
-      const frontierModelRow = frontier ? models.find((m) => m.alias === frontier.alias) : null;
 
-      if (!frontier) {
-        if (models.length === 0 && errors.length === 0) errors.push('metr: no frontier model produced a valid p50 fit');
+      // Without METR's current report the only data left is the frozen old
+      // suites. Scoring that would silently swap the basis of a published
+      // reading, so withhold it: the pipeline then carries the last reading
+      // forward (flagged, original asOf, aging honestly).
+      if (!report || !frontier) {
+        errors.push(
+          !report
+            ? 'metr: METR capability report unavailable — no reading this run'
+            : 'metr: no frontier model in METR report'
+        );
         return { indicators: {}, fetchMs: Date.now() - t0, errors };
       }
 
+      const row = models.find((m) => m.alias === frontier.alias);
+      const trend = report.trend;
       return {
         indicators: {
           metrTimeHorizon: {
@@ -215,18 +285,40 @@ export function createMetrAdapter({ fetchSource = fetchMetrSource } = {}) {
             raw: {
               p50Minutes: frontier.value,
               frontierModel: frontier.alias,
-              p80Minutes: frontierModelRow?.p80Minutes ?? null,
-              ciLowMinutes: frontierModelRow?.ciLow ?? null,
-              ciHighMinutes: frontierModelRow?.ciHigh ?? null,
-              aboveSuiteCeiling: frontier.value > METR_SUITE_CEILING_MINUTES,
+              modelDate: frontier.date,
+              p80Minutes: null,
+              ciLowMinutes: row?.ciLow ?? null,
+              ciHighMinutes: row?.ciHigh ?? null,
+              ciLevel: 0.95,
+              // Past the longest task in the suite a horizon is pure extrapolation.
+              suiteCeilingMinutes: report.taskLimitMinutes,
+              aboveSuiteCeiling: report.taskLimitMinutes ? frontier.value > report.taskLimitMinutes : false,
               suite,
+              reportDate: report.reportDate,
+              reportUrl: report.postUrl,
+              measuredThrough: { model: report.throughModel, date: report.throughDate },
+              seamDate: report.seamDate,
+              // METR's own published frontier doubling time — shown as published, not refit.
+              doubling: trend
+                ? {
+                    months: trend.months,
+                    ciLowMonths: trend.ciLowMonths,
+                    ciHighMonths: trend.ciHighMonths,
+                    from: trend.from,
+                    to: trend.to,
+                    source: 'METR',
+                  }
+                : null,
               modelCount: models.length,
               frontierSeries: series,
             },
-            asOf: frontier.date,
-            source: 'METR time horizons (metr.org; github.com/METR/eval-analysis-public), mirrored by Epoch AI (CC-BY 4.0)',
-            // METR itself calls readings past ~16 h unreliable, so "verified" would overstate it.
-            confidence: frontier.value > METR_SUITE_CEILING_MINUTES ? 'provisional' : 'verified',
+            // Dated by the report, not by the model: the field has moved on since
+            // (the report stops at `measuredThrough`) and freshness should say so.
+            asOf: report.reportDate,
+            source: `METR capability update, ${monthYear(report.reportDate)} — combined TH1.1 + TH2 suite (metr.org, CC-BY 4.0)`,
+            // New suite, human task times mostly estimated (METR: only 9% of estimates
+            // come from successful baselines), and a very wide interval at the top.
+            confidence: 'provisional',
           },
         },
         fetchMs: Date.now() - t0,

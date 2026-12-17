@@ -31,6 +31,13 @@ async function readJsonOrNull(p) {
 const rebaselines = (await readJsonOrNull(REBASELINES_PATH))?.rebaselines ?? [];
 const backfill = await readJsonOrNull(BACKFILL_PATH);
 
+// The id of a re-baseline accepted in THIS run (an escalated one, or a declared method change), if any.
+function rebaselineMarker(snapshot) {
+  if (snapshot.escalation.rebaselined) return snapshot.escalation.rebaselined;
+  const today = snapshot.generatedAt.slice(0, 10);
+  return (snapshot.rebaselines ?? []).find((r) => r.date === today)?.id ?? null;
+}
+
 const pipeline = createPipeline({
   rebaselines,
   adapters: { metr: metrAdapter, epoch: epochAdapter, arc: arcAdapter, manual: manualAdapter, rss: rssAdapter },
@@ -49,7 +56,7 @@ history = upsertPoint(history, {
   date: snapshot.generatedAt.slice(0, 10),
   composite: snapshot.composite.value,
   pillars: Object.fromEntries(Object.entries(snapshot.pillars).map(([k, p]) => [k, p.score])),
-  ...(snapshot.escalation.rebaselined ? { rebaseline: snapshot.escalation.rebaselined } : {}),
+  ...(rebaselineMarker(snapshot) ? { rebaseline: rebaselineMarker(snapshot) } : {}),
 });
 await writeFile(HISTORY_PATH, JSON.stringify(history, null, 2));
 

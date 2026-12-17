@@ -98,8 +98,9 @@ export default function CapabilitiesMethodologyPage() {
         <Panel>
           <H2>Sources</H2>
           <P>
-            <strong>Live, automated:</strong> METR's published task horizons (50% and 80% success, mirrored by Epoch AI;
-            METR itself says measurements above 16 hours are unreliable with its current task suite), and
+            <strong>Live, automated:</strong> METR's published 50% task horizon (from its November 2026 capability
+            update, which pools its original tasks with a newer, harder suite; most task times in the new suite
+            are estimates and there is no 80% figure on this basis, so the card is marked medium confidence), and
             Epoch AI's CC-BY benchmark archive for the other cards: PostTrainBench (AI Improvement),
             Vending-Bench 2 (Resource Acquisition), and OSWorld and Terminal-Bench (Operational Autonomy). Each
             card shows the record-setting results, labelled as simulation or controlled-lab, never as real-world

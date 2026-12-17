@@ -17,6 +17,8 @@ import {
 } from './epoch-fixtures.js';
 
 const NOW = new Date('2026-10-02T12:00:00Z');
+// METR's own report is a separate source (metr-report.test.js); these tests never reach for it.
+const noReport = async () => ({ report: null, errors: [] });
 const tablesFrom = (files) => Object.fromEntries(Object.entries(files).filter(([, v]) => v !== null).map(([k, v]) => [k, parseCsv(v)]));
 const archiveOf = (overrides) => async () => ({ tables: tablesFrom(buildArchiveFiles(overrides)), errors: [] });
 
@@ -161,6 +163,7 @@ test('fetchMetrSource prefers the Epoch mirror and exposes p80 / CI', async () =
   const r = await fetchMetrSource({
     getHorizons: async () => ({ horizons, errors: [] }),
     getText: async () => { throw new Error('GitHub must not be consulted when the mirror works'); },
+    getReport: noReport,
   });
   assert.deepEqual(r.errors, []);
   assert.equal(r.series.at(-1).value, 1044.78);
@@ -172,6 +175,7 @@ test('fetchMetrSource falls back to GitHub when the mirror is down, and says so'
   const r = await fetchMetrSource({
     getHorizons: async () => ({ horizons: [], errors: ['epoch: download failed: boom'] }),
     getText: async () => { throw new Error('offline'); },
+    getReport: noReport,
   });
   assert.ok(r.errors.some((e) => e.includes('download failed')));
   assert.ok(r.errors.some((e) => e.includes('falling back to METR GitHub')));

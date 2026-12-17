@@ -48,9 +48,9 @@ human-supervised cycles / repeated AI-directed cycles / sustained autonomous loo
 wording), not a percentage. Levels 2-4 always require human review before publication
 (`policies.js` `reviewRequired`).
 
-**Operational Autonomy** — METR task horizons at 50% ("frontier") and 80% ("reliable") success, reusing the exact
-same fitted curve as the scored `metrTimeHorizon` indicator on the home page
-(`backend/src/domain/metr-fit.js` `horizonAtSuccessRate`, extracted from the existing `fitP50Horizon`). METR task
+**Operational Autonomy** — METR task horizons, from the same source as the scored `metrTimeHorizon` indicator on the
+home page (METR's Nov 2026 capability update, 50% success; the 80% "reliable" horizon is available only from METR's
+older suites, so there is no 80% card on the current basis). METR task
 horizons are the human-expert duration of a task at a given success probability — not literal uninterrupted agent
 runtime; this caveat is surfaced via the card's tooltip.
 
@@ -64,10 +64,11 @@ real-world, and vice versa.
 
 ### Live, automated
 - **METR** (`backend/src/adapters/capabilities/metr-capabilities-adapter.js`) — reuses `fetchMetrSource()` from
-  `metr-adapter.js`. Preferred source is METR's published horizons as mirrored in Epoch's archive (p50, p80 and
-  confidence interval as METR reports them); if that is unreachable it falls back to refitting METR's public
-  `eval-analysis-public` runs, and says so in `errors`. METR's own caveat applies: its task set is thin above
-  a reading above 16 hours is, in METR's own words (metr.org/time-horizons), "unreliable with our current task suite" — the indicator is flagged `aboveSuiteCeiling` and labelled provisional.
+  `metr-adapter.js`: METR's capability update (combined TH1.1 + TH2 suite; `adapters/metr-report-source.js`) for the
+  current reading, with the older suites (Epoch's mirror, METR GitHub runs) supplying only points before GPT-4o.
+  Observations from the report are `medium` confidence: most task times in the new suite are estimates (METR: 9% come
+  from successful human baselines) and the interval at the top is very wide. If the report cannot be read the
+  adapter falls back to the older suites, which stop at 2026-04-07, and says so in `errors`.
 - **Epoch AI** (`epoch-capabilities-adapter.js`, shared download in `adapters/epoch-source.js`) — the CC-BY 4.0
   `epoch.ai/data/benchmark_data.zip` archive (refreshed daily, no key). The last three record-setting results per
   metric become observations: **PostTrainBench** → AI Improvement (controlled lab; explicitly *not* recursive

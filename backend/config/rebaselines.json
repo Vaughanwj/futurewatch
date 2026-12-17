@@ -1,5 +1,5 @@
 {
-  "_readme": "Declared re-baselines (domain/rebaseline.js). A composite move larger than the 5-point escalation gate is normally rejected before publishing. A move that is deliberate (inputs swapped for live feeds, say) is declared here, in a reviewed commit, BEFORE the run that produces it. The pipeline accepts it exactly once: only if the run is escalated, falls within [date, date + windowDays], and the id is not already recorded in the previous snapshot. The accepted re-baseline is stored in futurewatch.json (`rebaselines`) and shown on the site. Pair it with scripts/backfill-history.js so the trend line is continuous.",
+  "_readme": "Declared re-baselines (domain/rebaseline.js). A composite move larger than the 5-point escalation gate is normally rejected before publishing. A move that is deliberate (inputs swapped for live feeds, say) is declared here, in a reviewed commit, BEFORE the run that produces it. The pipeline accepts it exactly once: only if the run is escalated, falls within [date, date + windowDays], and the id is not already recorded in the previous snapshot. The accepted re-baseline is stored in futurewatch.json (`rebaselines`) and shown on the site. Pair it with scripts/backfill-history.js so the trend line is continuous. An entry with \"kind\": \"method-change\" declares a deliberate change of method that moves the headline by LESS than the gate: it needs no escalation, but is bound the same way (window, single use) and is labelled on the site, so a small step is never left unexplained.",
   "rebaselines": [
     {
       "id": "2026-10-input-refresh",
@@ -7,6 +7,14 @@
       "windowDays": 14,
       "title": "Inputs refreshed",
       "note": "Four capability and autonomy inputs moved from hand-entered values to live feeds — the Epoch Capabilities Index (replacing a score last updated October 2025), Epoch's benchmark basket, the ARC Prize leaderboard, and METR's time horizons — and the 2 October METR and FLI corrections were applied. The reading rose accordingly; the world did not jump overnight. History since 29 July has been recomputed on the same basis (dashed on the chart); the values originally published are kept in history.json."
+    },
+    {
+      "id": "2026-12-metr-new-suite",
+      "kind": "method-change",
+      "date": "2026-12-17",
+      "windowDays": 14,
+      "title": "METR input rebuilt",
+      "note": "METR retired its original time-horizon page in September because models had saturated it. The Autonomy reading now comes from METR's November report, which pools those tasks with a new, harder suite: GPT-6 Astra at about 40 hours, against 17 hours before. The step up combines newer models (METR had measured none since April) with the new suite; it is not a one-day jump in the world. Most task times in the new suite are estimated and METR's own interval is very wide, so the reading stays provisional. METR has not yet measured models released after 22 September. “How fast” now shows METR's own published doubling time. Earlier days are not recomputed."
     }
   ]
 }

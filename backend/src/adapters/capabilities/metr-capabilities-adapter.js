@@ -13,7 +13,10 @@ import { computeSourceHash } from '../../domain/capabilities/observation.js';
 const SOURCE_NAME = 'METR eval-analysis-public';
 const SOURCE_URL = 'https://github.com/METR/eval-analysis-public';
 
-function buildObservation({ metric, model, minutes, suite, observedAt }) {
+function buildObservation({ metric, model, minutes, suite, observedAt, report = null }) {
+  const fromReport = Boolean(report);
+  const sourceName = fromReport ? 'METR capability update' : SOURCE_NAME;
+  const sourceUrl = fromReport ? report.postUrl : SOURCE_URL;
   return {
     capability: 'operational_autonomy',
     metric,
@@ -27,14 +30,17 @@ function buildObservation({ metric, model, minutes, suite, observedAt }) {
     observedAt,
     publishedAt: null,
     sourceKind: 'benchmark',
-    sourceName: SOURCE_NAME,
-    sourceUrl: SOURCE_URL,
+    sourceName,
+    sourceUrl,
     sourceHash: computeSourceHash({
-      sourceName: SOURCE_NAME, sourceVersion: suite, model, metric, observedAt, value: minutes, unit: 'minutes',
+      sourceName, sourceVersion: suite, model, metric, observedAt, value: minutes, unit: 'minutes',
     }),
-    confidence: 'high',
+    // METR's combined TH1.1 + TH2 suite: most human task times are estimated
+    // (9% come from successful baselines) and the interval at the top is very wide.
+    confidence: fromReport ? 'medium' : 'high',
     evidenceLevel: 2,
-    notes: 'METR task horizons are the human-expert duration of tasks at a given model success probability — not literal uninterrupted agent runtime.',
+    notes: 'METR task horizons are the human-expert duration of tasks at a given model success probability — not literal uninterrupted agent runtime.'
+      + (fromReport ? ' Combined TH1.1 + TH2 suite; METR publishes the 50% horizon only, so there is no 80% reading on this basis.' : ''),
     extra: { suite },
   };
 }
@@ -44,7 +50,7 @@ export function createMetrCapabilitiesAdapter(fetchSource = fetchMetrSource) {
     sourceName: () => 'metr-capabilities',
     async fetch() {
       const t0 = Date.now();
-      const { series, models, suite, errors } = await fetchSource();
+      const { series, models, suite, errors, report } = await fetchSource();
       const frontierPoint = series.length > 0 ? series[series.length - 1] : null;
 
       if (!frontierPoint) {
@@ -55,7 +61,7 @@ export function createMetrCapabilitiesAdapter(fetchSource = fetchMetrSource) {
       const candidates = [
         buildObservation({
           metric: 'metr_task_horizon_50pct', model: frontierPoint.alias, minutes: frontierPoint.value,
-          suite, observedAt: frontierPoint.date,
+          suite, observedAt: frontierPoint.date, report,
         }),
       ];
 
@@ -71,7 +77,7 @@ export function createMetrCapabilitiesAdapter(fetchSource = fetchMetrSource) {
           candidates.push(
             buildObservation({
               metric: 'metr_task_horizon_80pct', model: frontierPoint.alias, minutes: p80,
-              suite, observedAt: frontierPoint.date,
+              suite, observedAt: frontierPoint.date, report,
             })
           );
         }
