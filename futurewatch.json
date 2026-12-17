@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T05:46:18.965Z",
+  "generatedAt": "2026-12-17T20:53:24.323Z",
   "composite": {
     "value": 59.7,
     "coverage": 1,
@@ -273,37 +273,37 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1464,
+      "fetchMs": 1114,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 312,
+      "fetchMs": 395,
       "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 285,
+      "fetchMs": 421,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 1,
+      "fetchMs": 0,
       "indicatorCount": 7
     },
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 347,
+      "fetchMs": 351,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 571,
+      "fetchMs": 784,
       "indicatorCount": 0
     }
   ],
@@ -522,7 +522,7 @@
             "model": "Claude Fable 5.2 (Max, Default Fallback)",
             "date": "2026-11-09",
             "newest": "2026-11-10",
-            "rows": 242,
+            "rows": 241,
             "retired": false,
             "dormant": false
           },
@@ -595,14 +595,14 @@
           }
         ]
       },
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-17",
       "source": "ARC Prize leaderboard (arcprize.org/leaderboard) — ARC-AGI-2 Semi-Private, ARC-AGI-3 Standard harness",
       "confidence": "verified",
       "freshness": {
         "status": "fresh",
-        "asOf": "2026-12-15",
-        "reviewBy": "2027-01-29",
-        "daysOverdue": -43
+        "asOf": "2026-12-17",
+        "reviewBy": "2027-01-31",
+        "daysOverdue": -45
       }
     },
     "selfLearning": {
