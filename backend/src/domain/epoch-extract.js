@@ -26,23 +26,61 @@ export const ECI_ANCHOR_CHECKS = [
 ];
 const ECI_ANCHOR_TOLERANCE = 0.5;
 
-// ── Basket B-2026.1 ──────────────────────────────────────────────────────────
+// ── Basket (versioned) ───────────────────────────────────────────────────────
 // Each member: file, the score column, and how many rows we expect at least
 // (a table that has collapsed to a handful of rows is a feed problem).
-export const BASKET_ID = 'B-2026.1';
-export const BASKET_MEMBERS = [
-  { key: 'gpqa', label: 'GPQA Diamond', file: 'gpqa_diamond.csv', scoreCols: ['mean_score', 'Best score (across scorers)'], minRows: 20 },
-  { key: 'swe', label: 'SWE-bench Verified', file: 'swe_bench_verified.csv', scoreCols: ['mean_score', 'Best score (across scorers)'], minRows: 20 },
-  { key: 'fm', label: 'FrontierMath Tiers 1–3 (v2)', file: 'frontiermath_tiers_1_3_v2.csv', scoreCols: ['mean_score', 'Best score (across scorers)'], minRows: 20 },
+//
+// A basket is a different indicator each time its membership changes, so every
+// composition keeps its id and stays here: the history backfill is pinned to
+// the basket the published history was computed on (B-2026.1), and BASKET_ID /
+// BASKET_MEMBERS are the live one.
+const EPOCH_SCORE = ['mean_score', 'Best score (across scorers)'];
+const B_2026_1 = [
+  { key: 'gpqa', label: 'GPQA Diamond', file: 'gpqa_diamond.csv', scoreCols: EPOCH_SCORE, minRows: 20 },
+  { key: 'swe', label: 'SWE-bench Verified', file: 'swe_bench_verified.csv', scoreCols: EPOCH_SCORE, minRows: 20 },
+  { key: 'fm', label: 'FrontierMath Tiers 1–3 (v2)', file: 'frontiermath_tiers_1_3_v2.csv', scoreCols: EPOCH_SCORE, minRows: 20 },
   { key: 'hle', label: "Humanity's Last Exam", file: 'hle_external.csv', scoreCols: ['Accuracy'], minRows: 20 },
 ];
+// B-2026.2 (2026-12, D13). Both active B-2026.1 members had gone dormant, for
+// reasons outside our control:
+//   SWE-bench Verified — OpenAI stopped reporting it (Feb 2026, contamination);
+//     nothing newer than 2026-06 in Epoch's table. No neutral, current
+//     successor exists (SWE-bench Pro is rated "Flawed" by Epoch and has no
+//     entries for the current frontier models). Stays listed; the dormancy rule
+//     (BASKET_DORMANT_DAYS) drops it from the mean.
+//   HLE — the maintainers moved to HLE-Diamond on 2026-09-22 and Epoch's copy
+//     of the old leaderboard stopped on 2026-10-07. HLE-Diamond replaces it
+//     (same question pool, so not both), read from lastexam.ai.
+// Three benchmarks are added because they still receive each new frontier
+// model, have room below the 90% retirement line, and are not one lab's own
+// test. Selection record and rejected candidates: research/anchor-tables.md.
+export const HLE_DIAMOND_FILE = 'lastexam.ai/hle-diamond';
+const B_2026_2 = [
+  B_2026_1[0], // GPQA Diamond
+  B_2026_1[1], // SWE-bench Verified
+  B_2026_1[2], // FrontierMath T1–3 v2
+  { key: 'hled', label: 'HLE-Diamond', file: HLE_DIAMOND_FILE, scoreCols: ['Accuracy'], minRows: 8 },
+  { key: 'scicode', label: 'SciCode', file: 'scicode_external.csv', scoreCols: ['Score'], minRows: 100 },
+  { key: 'cursor', label: 'CursorBench', file: 'cursorbench_external.csv', scoreCols: ['Score'], minRows: 30 },
+  { key: 'gdppdf', label: 'GDP.pdf', file: 'gdp_pdf_external.csv', scoreCols: ['GDP.pdf score'], minRows: 20 },
+];
+export const BASKETS = { 'B-2026.1': B_2026_1, 'B-2026.2': B_2026_2 };
+export const BASKET_ID = 'B-2026.2';
+export const BASKET_MEMBERS = BASKETS[BASKET_ID];
 // Ratchet rule (anchor-tables.md): a member whose frontier reaches this score
-// has saturated — it can no longer tell models apart — and RETIRES from the
-// mean, exactly as ARC generations retire at 85%. Retired members stay in
+// has saturated — it can no longer tell models apart — and RETIRES from the mean,
+// exactly as ARC generations retire at 85%. Retired members stay in
 // `members` (flagged) so the page can show what dropped out and why. No
 // replacement is added automatically: choosing a new member is a methodology
 // decision, not something a feed should do.
 export const BASKET_SATURATION = 0.9;
+// A member whose table has taken no new model for this long has stopped being
+// measured (the benchmark was abandoned, or Epoch stopped running it) — its
+// "frontier" is a fossil and would sit in the mean forever, since it can no
+// longer rise to the saturation line. It drops out like a retired member and is
+// shown as "stopped updating". Opt-in per call (the live adapter passes it; the
+// history backfill, pinned to the basket as first published, does not).
+export const BASKET_DORMANT_DAYS = 120;
 // Fewer active members than this and the mean is too thin to call a basket;
 // the indicator is withheld (and the previous reading carried forward).
 export const BASKET_MIN_ACTIVE = 2;
@@ -169,20 +207,22 @@ export function extractEci(eciRows) {
 }
 
 /**
- * Frontier basket B-2026.1: the best score on each member benchmark, averaged
- * over the members that have not saturated (BASKET_SATURATION). All members
- * must resolve — a partial basket is a different indicator, so it is refused
+ * Frontier basket (BASKET_ID unless told otherwise): the best score on each
+ * member benchmark, averaged over the members that have not saturated
+ * (BASKET_SATURATION). All members must resolve — a partial basket is a different indicator, so it is refused
  * (the pipeline then carries the previous reading forward).
  * @param {Object<string, Array<Object>>} tables parsed CSV rows keyed by file name
  * @returns {{fractions:number[]|null, members:object[], errors:string[]}}
  */
-export function extractBasket(tables, { displayNames = new Map() } = {}) {
+export function extractBasket(tables, { displayNames = new Map(), basketId = BASKET_ID, now = null, dormantAfterDays = null } = {}) {
+  const defs = BASKETS[basketId];
+  if (!defs) return { fractions: null, members: [], errors: [`epoch: unknown basket ${basketId}`] };
   const errors = [];
   const members = [];
-  for (const def of BASKET_MEMBERS) {
+  for (const def of defs) {
     const rows = tables[def.file];
     if (!rows) {
-      errors.push(`epoch: ${def.file} missing from archive`);
+      errors.push(`epoch: ${def.label} (${def.file}) is missing — basket withheld`);
       continue;
     }
     const front = frontierRow(rows, { scoreCols: def.scoreCols });
@@ -194,21 +234,29 @@ export function extractBasket(tables, { displayNames = new Map() } = {}) {
       errors.push(`epoch: ${def.label} frontier score ${front.score} is outside [0,1]`);
       continue;
     }
+    const newest = rows.reduce((d, r) => {
+      const x = isoDate(r['Release date']);
+      return x && x > d ? x : d;
+    }, '0000-00-00');
+    const dormant =
+      now !== null && dormantAfterDays !== null && (now.getTime() - Date.parse(newest)) / DAY_MS > dormantAfterDays;
     members.push({
       key: def.key,
       label: def.label,
       score: front.score,
       model: modelLabel(front.row, displayNames),
       date: front.date,
+      newest,
       rows: front.n,
       retired: front.score >= BASKET_SATURATION,
+      dormant,
     });
   }
-  if (members.length !== BASKET_MEMBERS.length) return { fractions: null, members, errors };
-  const active = members.filter((m) => !m.retired);
+  if (members.length !== defs.length) return { fractions: null, members, errors };
+  const active = members.filter((m) => !m.retired && !m.dormant);
   if (active.length < BASKET_MIN_ACTIVE) {
     errors.push(
-      `epoch: only ${active.length} of ${members.length} basket members are below ${BASKET_SATURATION * 100}% — the basket needs new members (methodology decision)`
+      `epoch: only ${active.length} of ${members.length} basket members are still active (below ${BASKET_SATURATION * 100}% and updating) — the basket needs new members (methodology decision)`
     );
     return { fractions: null, members, errors };
   }

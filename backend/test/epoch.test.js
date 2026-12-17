@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { parseCsv } from '../src/domain/csv.js';
 import {
   extractEci, extractBasket, extractMetrHorizons, frontierRow, recordSeries,
-  prettifyModelVersion, buildDisplayNames, BASKET_MEMBERS, ECI_ANCHOR_CHECKS,
+  prettifyModelVersion, buildDisplayNames, BASKET_MEMBERS, ECI_ANCHOR_CHECKS, BASKET_DORMANT_DAYS, HLE_DIAMOND_FILE,
 } from '../src/domain/epoch-extract.js';
+import { parseHleDiamond, hleDiamondRows } from '../src/domain/hle-diamond.js';
+import { fetchHleDiamond } from '../src/adapters/hle-diamond-source.js';
 import { ECI_CALIBRATION } from '../src/domain/anchors.js';
 import { fetchEpochArchive, createCachedEpochFetcher } from '../src/adapters/epoch-source.js';
 import { createEpochAdapter, EPOCH_MAX_DATA_AGE_DAYS } from '../src/adapters/epoch-adapter.js';
@@ -13,14 +15,23 @@ import { normalizeObservation } from '../src/domain/capabilities/observation.js'
 import { buildCapabilityCards } from '../src/domain/capabilities/card-service.js';
 import { fetchMetrSource } from '../src/adapters/metr-adapter.js';
 import {
-  buildArchiveFiles, buildArchiveZip, toCsv, scoreRows, eciRows, ECI_COLS,
+  buildArchiveFiles, buildArchiveZip, toCsv, scoreRows, eciRows, ECI_COLS, hleDiamondHtml, HLE_DIAMOND_PAGE,
 } from './epoch-fixtures.js';
 
 const NOW = new Date('2026-10-02T12:00:00Z');
 // METR's own report is a separate source (metr-report.test.js); these tests never reach for it.
 const noReport = async () => ({ report: null, errors: [] });
-const tablesFrom = (files) => Object.fromEntries(Object.entries(files).filter(([, v]) => v !== null).map(([k, v]) => [k, parseCsv(v)]));
-const archiveOf = (overrides) => async () => ({ tables: tablesFrom(buildArchiveFiles(overrides)), errors: [] });
+const parsed = (files) => Object.fromEntries(Object.entries(files).filter(([, v]) => v !== null).map(([k, v]) => [k, parseCsv(v)]));
+// HLE-Diamond arrives from the maintainers' page, not the archive: the adapter joins it on;
+// direct extractBasket tests get the same virtual table here.
+const hleTable = (tables, { now = NOW, html = HLE_DIAMOND_PAGE } = {}) =>
+  hleDiamondRows(parseHleDiamond(html).models, tables['epoch_capabilities_index/eci_scores.csv'] ?? [], { now });
+const tablesFrom = (files, hleOpts) => {
+  const t = parsed(files);
+  return { ...t, [HLE_DIAMOND_FILE]: hleTable(t, hleOpts) };
+};
+const archiveOf = (overrides) => async () => ({ tables: parsed(buildArchiveFiles(overrides)), errors: [] });
+const hleOk = async () => parseHleDiamond(HLE_DIAMOND_PAGE);
 
 // ── frontier / record helpers ────────────────────────────────────────────
 
@@ -100,10 +111,10 @@ test('extractBasket averages the members that have not saturated, and flags the 
   const b = extractBasket(tablesFrom(buildArchiveFiles()));
   assert.deepEqual(b.errors, []);
   assert.equal(b.members.length, BASKET_MEMBERS.length);
-  assert.deepEqual(b.members.map((m) => m.key), ['gpqa', 'swe', 'fm', 'hle']);
+  assert.deepEqual(b.members.map((m) => m.key), ['gpqa', 'swe', 'fm', 'hled', 'scicode', 'cursor', 'gdppdf']);
   assert.equal(b.members[0].retired, true);  // GPQA fixture tops out at 0.95 ≥ 0.9
-  assert.deepEqual(b.members.slice(1).map((m) => m.retired), [false, false, false]);
-  assert.equal(b.fractions.length, 3, 'the retired member no longer counts');
+  assert.deepEqual(b.members.slice(1).map((m) => m.retired), [false, false, false, false, false, false]);
+  assert.equal(b.fractions.length, 6, 'the retired member no longer counts');
   assert.ok(Math.abs(b.fractions[0] - 0.83) < 1e-9, 'first active member is SWE-bench');
 });
 
@@ -114,25 +125,26 @@ test('RATCHET: a member that reaches 90% drops out of the mean; the others are u
   const after = extractBasket(tablesFrom(buildArchiveFiles({ 'swe_bench_verified.csv': over })));
   assert.equal(before.members.find((m) => m.key === 'swe').retired, false);
   assert.equal(after.members.find((m) => m.key === 'swe').retired, true);
-  assert.equal(before.fractions.length, 3);
-  assert.equal(after.fractions.length, 2);
+  assert.equal(before.fractions.length, 6);
+  assert.equal(after.fractions.length, 5);
 });
 
 test('a basket with fewer than two active members is withheld, not averaged over one', () => {
-  const sat = (c) => toCsv(['Model version', c, 'Release date'], scoreRows(30, 0.95, { scoreCol: c }));
+  const sat = (c) => toCsv(['Model version', c, 'Release date'], scoreRows(130, 0.95, { scoreCol: c, end: '2026-09-28' }));
   const t = tablesFrom(buildArchiveFiles({
     'swe_bench_verified.csv': sat('mean_score'), 'frontiermath_tiers_1_3_v2.csv': sat('mean_score'),
+    'scicode_external.csv': sat('Score'), 'cursorbench_external.csv': sat('Score'), 'gdp_pdf_external.csv': sat('GDP.pdf score'),
   }));
-  const b = extractBasket(t); // gpqa, swe, fm retired; only hle active
+  const b = extractBasket(t); // everything but HLE-Diamond is at 95%
   assert.equal(b.fractions, null);
   assert.ok(b.errors.some((e) => e.includes('needs new members')));
 });
 
 test('a partial basket is refused, never averaged over fewer members', () => {
-  const t = tablesFrom(buildArchiveFiles({ 'hle_external.csv': null }));
+  const t = tablesFrom(buildArchiveFiles({ 'scicode_external.csv': null }));
   const b = extractBasket(t);
   assert.equal(b.fractions, null);
-  assert.ok(b.errors.some((e) => e.includes('hle_external.csv')));
+  assert.ok(b.errors.some((e) => e.includes('scicode_external.csv') && e.includes('basket withheld')));
 });
 
 test('a member table that has collapsed to a few rows is refused', () => {
@@ -210,18 +222,23 @@ test('createCachedEpochFetcher downloads once per process', async () => {
 // ── scored adapter ───────────────────────────────────────────────────────
 
 test('epoch adapter produces eciCapability and epochBenchmarks with data-through dates', async () => {
-  const res = await createEpochAdapter({ fetchArchive: archiveOf(), now: () => NOW }).fetch();
+  const res = await createEpochAdapter({ fetchArchive: archiveOf(), fetchHle: hleOk, now: () => NOW }).fetch();
   assert.deepEqual(res.errors, []);
   assert.equal(res.indicators.eciCapability.raw.eci, 167.35);
   assert.equal(res.indicators.eciCapability.asOf, '2026-09-22');
-  assert.equal(res.indicators.epochBenchmarks.raw.basket, 'B-2026.1');
-  assert.equal(res.indicators.epochBenchmarks.raw.fractions.length, 3);
+  assert.equal(res.indicators.epochBenchmarks.raw.basket, 'B-2026.2');
+  assert.equal(res.indicators.epochBenchmarks.raw.fractions.length, 6);
   assert.deepEqual(res.indicators.epochBenchmarks.raw.retired, ['GPQA Diamond']);
+  assert.deepEqual(res.indicators.epochBenchmarks.raw.dormant, []);
+  const hled = res.indicators.epochBenchmarks.raw.members.find((m) => m.key === 'hled');
+  assert.equal(hled.score, 0.743);
+  assert.equal(hled.model, 'Top Model');
+  assert.equal(hled.date, '2026-09-22', 'dated from the ECI table, not from the page');
 });
 
 test('a download failure yields no indicators and an error (the pipeline then carries forward)', async () => {
   const res = await createEpochAdapter({
-    fetchArchive: async () => ({ tables: {}, errors: ['epoch: download failed: 503'] }), now: () => NOW,
+    fetchArchive: async () => ({ tables: {}, errors: ['epoch: download failed: 503'] }), fetchHle: hleOk, now: () => NOW,
   }).fetch();
   assert.deepEqual(res.indicators, {});
   assert.deepEqual(res.errors, ['epoch: download failed: 503']);
@@ -230,7 +247,7 @@ test('a download failure yields no indicators and an error (the pipeline then ca
 test('a feed that stopped updating is refused instead of re-asserted as current', async () => {
   const stale = toCsv(ECI_COLS, eciRows().map((r) => ({ ...r, date: '2025-03-01' })));
   const res = await createEpochAdapter({
-    fetchArchive: archiveOf({ 'epoch_capabilities_index/eci_scores.csv': stale }), now: () => NOW,
+    fetchArchive: archiveOf({ 'epoch_capabilities_index/eci_scores.csv': stale }), fetchHle: hleOk, now: () => NOW,
   }).fetch();
   assert.equal(res.indicators.eciCapability, undefined);
   assert.ok(res.errors.some((e) => e.includes('may have stopped updating')));
@@ -278,4 +295,90 @@ test('unchanged source data hashes identically on re-runs (so the pipeline dedup
   const a = await createEpochCapabilitiesAdapter({ fetchArchive: archiveOf() }).fetch();
   const b = await createEpochCapabilitiesAdapter({ fetchArchive: archiveOf() }).fetch();
   assert.deepEqual(a.candidates.map((c) => c.sourceHash), b.candidates.map((c) => c.sourceHash));
+});
+
+// ── HLE-Diamond (maintainers' page) ──────────────────────────────────────
+
+test('parseHleDiamond reads the headline chart only, once per model, as 0–1 fractions', () => {
+  const r = parseHleDiamond(HLE_DIAMOND_PAGE);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.models.length, 8);
+  assert.deepEqual(r.models[0], { name: 'Top Model', score: 0.743 });
+  assert.ok(r.models.every((m) => m.score !== 0.125), 'the other charts on the page are not read');
+});
+
+test('parseHleDiamond refuses a page whose chart moved, has too few models, or holds an impossible value', () => {
+  const moved = parseHleDiamond(hleDiamondHtml({ figure: 'Something else' }));
+  assert.deepEqual(moved.models, []);
+  assert.ok(moved.errors[0].includes('layout may have changed'));
+  const few = parseHleDiamond(hleDiamondHtml({ bars: [['A', 50], ['B', 40]] }));
+  assert.deepEqual(few.models, []);
+  assert.ok(few.errors.some((e) => e.includes('only 2 models')));
+  const bad = parseHleDiamond(hleDiamondHtml({ bars: [...Array.from({ length: 8 }, (_, i) => [`M${i}`, 40]), ['Odd', 140]] }));
+  assert.equal(bad.models.length, 8);
+  assert.ok(bad.errors.some((e) => e.includes('Odd') && e.includes('impossible')));
+});
+
+test('hleDiamondRows dates models from the ECI table; an unlisted one is dated to today and says so', () => {
+  const rows = hleDiamondRows(parseHleDiamond(HLE_DIAMOND_PAGE).models, eciRows(), { now: NOW });
+  const by = Object.fromEntries(rows.map((r) => [r.Name, r]));
+  assert.equal(by['Top Model']['Release date'], '2026-09-22');
+  assert.equal(by['GPT-5']['Release date'], '2025-08-07');
+  assert.equal(by['Unlisted Model']['Release date'], '2026-10-02');
+  assert.ok(by['Unlisted Model'].Notes.includes('first sighting'));
+  assert.equal(by['Top Model'].Notes, '');
+});
+
+test('fetchHleDiamond reports an unreachable page instead of throwing', async () => {
+  const r = await fetchHleDiamond({ getText: async () => { throw new Error('ECONNRESET'); } });
+  assert.deepEqual(r.models, []);
+  assert.ok(r.errors[0].includes('could not read') && r.errors[0].includes('ECONNRESET'));
+  const ok = await fetchHleDiamond({ getText: async () => HLE_DIAMOND_PAGE });
+  assert.equal(ok.models.length, 8);
+});
+
+test('HLE-Diamond unreachable: the basket is withheld with a plain error, never averaged without it', async () => {
+  const res = await createEpochAdapter({
+    fetchArchive: archiveOf(),
+    fetchHle: async () => ({ models: [], errors: ['hle-diamond: could not read the page: 503'] }),
+    now: () => NOW,
+  }).fetch();
+  assert.ok(!('epochBenchmarks' in res.indicators));
+  assert.ok(res.errors.some((e) => e.includes('hle-diamond')));
+  assert.ok(res.errors.some((e) => e.includes('HLE-Diamond') && e.includes('basket withheld')));
+  assert.ok('eciCapability' in res.indicators, 'the ECI is unaffected');
+});
+
+// ── dormancy ─────────────────────────────────────────────────────────────
+
+test('DORMANCY: a member with no new model for 120+ days drops out of the mean and is named', async () => {
+  const stopped = toCsv(['Model version', 'mean_score', 'Release date'], scoreRows(30, 0.83, { end: '2026-04-16' }));
+  const res = await createEpochAdapter({
+    fetchArchive: archiveOf({ 'swe_bench_verified.csv': stopped }), fetchHle: hleOk, now: () => NOW,
+  }).fetch();
+  const raw = res.indicators.epochBenchmarks.raw;
+  assert.deepEqual(raw.dormant, ['SWE-bench Verified']);
+  assert.equal(raw.fractions.length, 5, 'GPQA retired, SWE dormant');
+  assert.ok(!raw.fractions.includes(0.83));
+  const swe = raw.members.find((m) => m.key === 'swe');
+  assert.equal(swe.dormant, true);
+  assert.equal(swe.newest, '2026-04-16');
+});
+
+test('DORMANCY is opt-in: a direct extraction (the history backfill) never applies it', () => {
+  const stopped = toCsv(['Model version', 'mean_score', 'Release date'], scoreRows(30, 0.83, { end: '2026-04-16' }));
+  const t = tablesFrom(buildArchiveFiles({ 'swe_bench_verified.csv': stopped }));
+  const b = extractBasket(t);
+  assert.equal(b.members.find((m) => m.key === 'swe').dormant, false);
+  assert.equal(b.fractions.length, 6);
+  const live = extractBasket(t, { now: NOW, dormantAfterDays: BASKET_DORMANT_DAYS });
+  assert.equal(live.members.find((m) => m.key === 'swe').dormant, true);
+  assert.equal(live.fractions.length, 5);
+});
+
+test('BASKETS stay versioned: B-2026.1 still resolves exactly as first published (the backfill basis)', () => {
+  const t = tablesFrom(buildArchiveFiles());
+  const old = extractBasket(t, { basketId: 'B-2026.1' });
+  assert.deepEqual(old.members.map((m) => m.key), ['gpqa', 'swe', 'fm', 'hle']);
+  assert.equal(extractBasket(t, { basketId: 'B-nope' }).fractions, null);
 });

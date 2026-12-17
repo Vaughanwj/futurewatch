@@ -58,7 +58,11 @@ export default function AboutPage() {
           <P>
             Benchmark data is from Epoch AI's{' '}
             <a href="https://epoch.ai/benchmarks" style={{ color: C.blue }}>Capabilities &amp; benchmarking</a>{' '}
-            hub (CC-BY 4.0); the time-horizon reading is from METR's own{' '}
+            hub (CC-BY 4.0), except Humanity's Last Exam, which is read from its authors' own{' '}
+            <a href="https://lastexam.ai/blog/hle-diamond" style={{ color: C.blue }}>HLE-Diamond results</a>{' '}
+            (Center for AI Safety and Scale AI); the economy reading is built from the{' '}
+            <a href="https://www.anthropic.com/economic-index" style={{ color: C.blue }}>Anthropic Economic Index</a>{' '}
+            data; the time-horizon reading is from METR's own{' '}
             <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" style={{ color: C.blue }}>November 2026 capability update</a>{' '}
             (CC-BY), with its earlier suites for the older points; the 0–100 calibration of its Capabilities Index follows the AGI scores in Hendrycks et al., <em>A Definition of AGI</em> ({' '}
             <a href="https://arxiv.org/abs/2510.18212" style={{ color: C.blue }}>arXiv:2510.18212</a>); ARC-AGI results are from the{' '}

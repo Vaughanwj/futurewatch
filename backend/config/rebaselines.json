@@ -15,6 +15,14 @@
       "windowDays": 14,
       "title": "METR input rebuilt",
       "note": "METR retired its original time-horizon page in September because models had saturated it. The Autonomy reading now comes from METR's November report, which pools those tasks with a new, harder suite: GPT-6 Astra at about 40 hours, against 17 hours before. The step up combines newer models (METR had measured none since April) with the new suite; it is not a one-day jump in the world. Most task times in the new suite are estimated and METR's own interval is very wide, so the reading stays provisional. METR has not yet measured models released after 22 September. “How fast” now shows METR's own published doubling time. Earlier days are not recomputed."
+    },
+    {
+      "id": "2026-12-stale-inputs-refresh",
+      "kind": "method-change",
+      "date": "2026-12-17",
+      "windowDays": 14,
+      "title": "Stale inputs refreshed",
+      "note": "Several inputs had stopped moving and were rebuilt. The benchmark basket had stalled: SWE-bench Verified (labs stopped reporting it) and the original Humanity’s Last Exam (its authors moved to a cleaned edition, HLE-Diamond, in September) no longer received new models. The basket now averages HLE-Diamond, SciCode, CursorBench and GDP.pdf, and SWE-bench Verified is shown as stopped updating. The Anthropic Economic Index input was recomputed from Anthropic’s December data — 10.5% of occupations now have a quarter or more of their tasks in use, and AI’s employment-weighted share of work is about 11% — because its old values could not be traced to a published figure, so that input falls without the world going backwards. Real-time engagement was re-scored from 30 to 50 on new peer-reviewed group-chat and memory evidence. Agentic autonomy and self-learning were re-checked and kept. Capability rose 3.5 points and Deployment fell 8.7, which nearly cancel in the headline; none of it is a one-day change in the world. Earlier days are not recomputed."
     }
   ]
 }

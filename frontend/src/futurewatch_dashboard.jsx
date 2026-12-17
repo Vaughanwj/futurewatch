@@ -92,7 +92,7 @@ const TIPS = {
   eciCapability:
     'Epoch AI’s Capabilities Index for the strongest model today — one number combining its results across dozens of benchmarks. We map it onto a 0–100 scale with a straight line through two points: GPT-4 (2023) ≈ 27 and GPT-5 (2025) ≈ 57, the AGI scores Hendrycks et al. (“A Definition of AGI”) published for those models. Beyond GPT-5 the line is extrapolated, and the index shares some benchmarks with the Epoch Benchmarks measure below, so the two partly overlap. 100 would mean fully matching a well-educated adult across the board. Updates automatically.',
   epochBenchmarks:
-    'The best published score on each of four hard benchmarks — graduate-level science (GPQA Diamond), real software fixes (SWE-bench Verified), research-level math (FrontierMath Tiers 1–3) and Humanity’s Last Exam — averaged, where 100 is a perfect score. A benchmark drops out of the average once the best model passes 90% on it, since it can no longer tell models apart; Data: Epoch AI. Updates automatically.',
+    'The best published score on each of a basket of hard benchmarks, averaged, where 100 is a perfect score: expert-level exam questions (Humanity’s Last Exam, in the cleaned HLE-Diamond edition its authors now report), scientific coding (SciCode), real-world coding agents (CursorBench) and professional documents (GDP.pdf). A benchmark drops out once the best model passes 90% on it (graduate science and research-level math already have), since it can no longer tell models apart — or once nobody has tested a new model on it for four months (real software fixes, SWE-bench Verified, which labs stopped reporting). Data: Epoch AI and the HLE team. Updates automatically.',
   arcGap:
     'How close AI comes to ordinary humans on ARC-AGI puzzles: tasks built to be unlike anything in training data. A version counts until AI reaches 85% of human performance on it (ARC-AGI-2 now has), then it drops out; ARC-AGI-3, the interactive version, is scored on the standard setup every model gets — results from labs’ own tuned harnesses run far higher and are shown beside it, not scored. Updates automatically.',
   selfLearning:
@@ -635,14 +635,16 @@ function Divergence({ snapshot }) {
 // saturated (>= 90%) and dropped out of it.
 function BasketNote({ raw }) {
   const members = raw?.members ?? [];
-  const active = members.filter((m) => !m.retired);
+  const active = members.filter((m) => !m.retired && !m.dormant);
   const retired = members.filter((m) => m.retired);
+  const stopped = members.filter((m) => m.dormant && !m.retired);
   if (!members.length) return null;
   const pct = (m) => `${(m.score * 100).toFixed(0)}%`;
   return (
     <span style={{ display: 'block', fontFamily: mono, fontSize: '0.6rem', marginTop: 1, color: C.textLow }}>
       averaging: {active.map((m) => `${m.label} ${pct(m)}`).join(' · ')}
       {retired.length > 0 && <> · dropped out (≥90%): {retired.map((m) => `${m.label} ${pct(m)}`).join(', ')}</>}
+      {stopped.length > 0 && <> · stopped updating: {stopped.map((m) => `${m.label} ${pct(m)}`).join(', ')}</>}
     </span>
   );
 }

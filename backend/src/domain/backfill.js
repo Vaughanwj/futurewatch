@@ -20,6 +20,7 @@ import { extractArc2, extractArc3, HUMAN_PANEL_ID } from './arc-extract.js';
 import { frontierSeries } from './metr-fit.js';
 import { buildSnapshot } from './snapshot-builder.js';
 
+const BACKFILL_BASKET_ID = 'B-2026.1';
 const dateOf = (v) => String(v ?? '').slice(0, 10);
 const onOrBefore = (v, asOf) => {
   const d = dateOf(v);
@@ -60,9 +61,11 @@ export function reconstructAutomated({ asOf, tables, arcEvaluations, arcModels, 
     indicators.eciCapability = { raw: { eci: eci.eci, model: eci.model, modelDate: eci.date }, asOf: eci.dataThrough };
   } else missing.push('eciCapability');
 
-  const basket = extractBasket(cut, { displayNames });
+  // Pinned: the published history was computed on B-2026.1, and the members added
+  // since (D13) have little or no data that early — see BASKETS.
+  const basket = extractBasket(cut, { displayNames, basketId: BACKFILL_BASKET_ID });
   if (basket.fractions) {
-    indicators.epochBenchmarks = { raw: { basket: 'B-2026.1', fractions: basket.fractions }, asOf };
+    indicators.epochBenchmarks = { raw: { basket: BACKFILL_BASKET_ID, fractions: basket.fractions }, asOf };
   } else missing.push('epochBenchmarks');
 
   const released = new Map(arcModels.map((m) => [m.id, dateOf(m.modelReleaseDate)]));

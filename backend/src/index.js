@@ -35,7 +35,8 @@ const backfill = await readJsonOrNull(BACKFILL_PATH);
 function rebaselineMarker(snapshot) {
   if (snapshot.escalation.rebaselined) return snapshot.escalation.rebaselined;
   const today = snapshot.generatedAt.slice(0, 10);
-  return (snapshot.rebaselines ?? []).find((r) => r.date === today)?.id ?? null;
+  // several can land on one day; the day's single history point carries the newest
+  return (snapshot.rebaselines ?? []).filter((r) => r.date === today).at(-1)?.id ?? null;
 }
 
 const pipeline = createPipeline({

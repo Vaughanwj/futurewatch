@@ -6,7 +6,7 @@ import { dateRange, reconstructPoint, reconstructAutomated } from '../src/domain
 import { createPipeline } from '../src/app.js';
 import { parseCsv } from '../src/domain/csv.js';
 import { buildDisplayNames } from '../src/domain/epoch-extract.js';
-import { buildArchiveFiles } from './epoch-fixtures.js';
+import { buildArchiveFiles, scoreRows, toCsv } from './epoch-fixtures.js';
 
 const DECL = [{ id: 'r1', date: '2026-10-02', windowDays: 14, title: 'Inputs refreshed', note: 'because' }];
 const FLAGGED = { flagged: true, previous: 48, current: 57, note: 'x' };
@@ -147,7 +147,13 @@ test('dateRange is inclusive of both ends', () => {
   assert.deepEqual(dateRange('2026-07-30', '2026-08-01'), ['2026-07-30', '2026-07-31', '2026-08-01']);
 });
 
-const files = buildArchiveFiles();
+// The backfill is pinned to basket B-2026.1 (GPQA, SWE-bench Verified, FrontierMath, HLE), so these
+// four tables get the long 2025-01-01 → series the cut-off dates below are written against.
+const longSeries = (top, col = 'mean_score') => toCsv(['Model version', col, 'Release date'], scoreRows(30, top, { scoreCol: col }));
+const files = buildArchiveFiles({
+  'gpqa_diamond.csv': longSeries(0.95), 'swe_bench_verified.csv': longSeries(0.83),
+  'frontiermath_tiers_1_3_v2.csv': longSeries(0.85), 'hle_external.csv': longSeries(0.55, 'Accuracy'),
+});
 const tables = Object.fromEntries(Object.entries(files).map(([k, v]) => [k, parseCsv(v)]));
 const displayNames = buildDisplayNames(tables['model_metadata.csv']);
 const arcIds = ['a', 'b', 'c', 'd', 'e', 'f'];
@@ -166,6 +172,7 @@ test('reconstruction uses only rows released on or before the date (no look-ahea
   const early = reconstructAutomated({ asOf: '2026-05-20', tables, arcEvaluations, arcModels, arcV3 });
   const late = reconstructAutomated({ asOf: '2026-12-31', tables, arcEvaluations, arcModels, arcV3, displayNames });
   // fixture scores rise with release date, so a later date can only see a higher or equal frontier
+  assert.equal(late.indicators.epochBenchmarks.raw.basket, 'B-2026.1', 'history is reconstructed on the basket it was first published with');
   assert.ok(early.indicators.epochBenchmarks.raw.fractions[0] <= late.indicators.epochBenchmarks.raw.fractions[0]);
   assert.ok(early.indicators.metrTimeHorizon.raw.p50Minutes <= late.indicators.metrTimeHorizon.raw.p50Minutes);
   assert.equal(late.indicators.metrTimeHorizon.raw.frontierModel, 'Model B (Early)');

@@ -61,7 +61,7 @@ Manual indicators carry `_instructions` and `nextUpdate` inside `futurewatch-man
 
 ## Known gaps (v0.1)
 
-- `epochBenchmarks` is a judgment placeholder pending the Epoch adapter (basket B-2026.1 unconfirmed).
+- `epochBenchmarks` is automated (basket B-2026.2, see research/anchor-tables.md); coding is over-represented among its active members.
 - ARC ratios flagged provisional — verify at arcprize.org before first publish.
 - 2019–2026 backfill validation not yet run.
 - Four Capabilities Watch: Epoch AI, live Vending-Bench 2 scraping, GitHub release monitoring, and official-publication monitoring have no live integration yet (see `research/capabilities-methodology.md` known limitations). AI Improvement and Goal Autonomy have no populated observations — no verified, dated, measured (not forecast) result was found for either at launch.
