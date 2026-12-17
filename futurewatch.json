@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T23:18:05.115Z",
+  "generatedAt": "2026-12-17T04:45:10.239Z",
   "composite": {
-    "value": 57.9,
+    "value": 58.1,
     "coverage": 1,
     "weightByConfidence": {
       "verified": 0.27,
@@ -10,8 +10,8 @@
       "judgment": 0.385
     },
     "range": {
-      "low": 55.4,
-      "high": 61,
+      "low": 55.6,
+      "high": 61.2,
       "judgmentHalfWidth": 10,
       "method": "Published intervals (ECI, METR) plus ±10 points on judgment-scored inputs, each weighted by its share of the composite and combined in quadrature. A sensitivity range, not a statistical confidence interval."
     }
@@ -20,13 +20,13 @@
     "capability": {
       "name": "capability",
       "weight": 0.45,
-      "score": 55,
+      "score": 55.5,
       "coverage": 1,
       "indicators": [
         {
           "slug": "eciCapability",
           "weight": 0.2,
-          "score": 80.71630029033597
+          "score": 83.49295774647888
         },
         {
           "slug": "epochBenchmarks",
@@ -245,43 +245,25 @@
       "link": "https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/",
       "published": "Mon, 23 Nov 2026 14:11:17 +0000",
       "feed": "Import AI"
-    },
-    {
-      "title": "PHP2Shell  Deconstructing the Threat   The Automation Noise",
-      "link": "https://www.youtube.com/watch?v=a1BAKcJ5PcA",
-      "published": "2026-10-25T21:57:28+00:00",
-      "feed": "FutureWatch"
-    },
-    {
-      "title": "Nothing left to love here. Tell the world goodbye.",
-      "link": "https://www.youtube.com/shorts/DNcNz5M2iew",
-      "published": "2026-09-08T05:00:11+00:00",
-      "feed": "FutureWatch"
-    },
-    {
-      "title": "What started out as human, transcended to divine.",
-      "link": "https://www.youtube.com/shorts/ignOaAqspHE",
-      "published": "2026-09-07T05:00:19+00:00",
-      "feed": "FutureWatch"
     }
   ],
   "sourceHealth": [
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 316,
+      "fetchMs": 427,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
-      "ok": false,
-      "fetchMs": 4,
-      "indicatorCount": 1
+      "ok": true,
+      "fetchMs": 5,
+      "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 170,
+      "fetchMs": 370,
       "indicatorCount": 1
     },
     {
@@ -292,16 +274,16 @@
     },
     {
       "source": "rss",
-      "ok": true,
-      "fetchMs": 857,
+      "ok": false,
+      "fetchMs": 670,
       "indicatorCount": 0
     }
   ],
   "freshness": {
     "scored": {
       "total": 9,
-      "fresh": 3,
-      "due": 2,
+      "fresh": 4,
+      "due": 1,
       "stale": 4,
       "unknown": 0
     },
@@ -310,7 +292,7 @@
         "slug": "metrTimeHorizon",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 133,
+        "daysOverdue": 134,
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05"
       },
@@ -318,7 +300,7 @@
         "slug": "friLeapAgi",
         "scored": false,
         "status": "stale",
-        "daysOverdue": 127,
+        "daysOverdue": 128,
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11"
       },
@@ -326,7 +308,7 @@
         "slug": "anthropicEconIndex",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 81,
+        "daysOverdue": 82,
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26"
       },
@@ -334,7 +316,7 @@
         "slug": "realTimeEngagement",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 57,
+        "daysOverdue": 58,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -342,7 +324,7 @@
         "slug": "agenticAutonomyLevel",
         "scored": true,
         "status": "stale",
-        "daysOverdue": 57,
+        "daysOverdue": 58,
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20"
       },
@@ -350,17 +332,9 @@
         "slug": "selfLearning",
         "scored": true,
         "status": "due",
-        "daysOverdue": 15,
+        "daysOverdue": 16,
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01"
-      },
-      {
-        "slug": "eciCapability",
-        "scored": true,
-        "status": "due",
-        "daysOverdue": 6,
-        "asOf": "2026-10-26",
-        "reviewBy": "2026-12-10"
       }
     ]
   },
@@ -471,7 +445,27 @@
         "status": "stale",
         "asOf": "2026-04-07",
         "reviewBy": "2026-08-05",
-        "daysOverdue": 133
+        "daysOverdue": 134
+      }
+    },
+    "eciCapability": {
+      "value": 83.49295774647888,
+      "raw": {
+        "eci": 175.08,
+        "model": "GPT-6.3 Astra",
+        "modelDate": "2026-12-11",
+        "ciLow": 171.1,
+        "ciHigh": 179.63,
+        "modelCount": 272
+      },
+      "asOf": "2026-12-11",
+      "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — Epoch Capabilities Index",
+      "confidence": "verified",
+      "freshness": {
+        "status": "fresh",
+        "asOf": "2026-12-11",
+        "reviewBy": "2027-01-25",
+        "daysOverdue": -39
       }
     },
     "epochBenchmarks": {
@@ -532,7 +526,7 @@
         "status": "fresh",
         "asOf": "2026-11-17",
         "reviewBy": "2027-02-15",
-        "daysOverdue": -61
+        "daysOverdue": -60
       }
     },
     "arcGap": {
@@ -570,7 +564,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-01-29",
-        "daysOverdue": -44
+        "daysOverdue": -43
       }
     },
     "selfLearning": {
@@ -585,7 +579,7 @@
         "status": "due",
         "asOf": "2026-06-05",
         "reviewBy": "2026-12-01",
-        "daysOverdue": 15
+        "daysOverdue": 16
       }
     },
     "realTimeEngagement": {
@@ -606,7 +600,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 57
+        "daysOverdue": 58
       }
     },
     "agenticAutonomyLevel": {
@@ -622,7 +616,7 @@
         "status": "stale",
         "asOf": "2026-07-20",
         "reviewBy": "2026-10-20",
-        "daysOverdue": 57
+        "daysOverdue": 58
       }
     },
     "anthropicEconIndex": {
@@ -638,7 +632,7 @@
         "status": "stale",
         "asOf": "2026-06-26",
         "reviewBy": "2026-09-26",
-        "daysOverdue": 81
+        "daysOverdue": 82
       }
     },
     "aiIndexEconomy": {
@@ -654,7 +648,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -120
+        "daysOverdue": -119
       }
     },
     "friLeapAgi": {
@@ -670,7 +664,7 @@
         "status": "stale",
         "asOf": "2026-05-11",
         "reviewBy": "2026-08-11",
-        "daysOverdue": 127
+        "daysOverdue": 128
       }
     },
     "fliSafetyIndex": {
@@ -688,34 +682,12 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -30
+        "daysOverdue": -29
       }
-    },
-    "eciCapability": {
-      "value": 80.71630029033597,
-      "raw": {
-        "eci": 169.06,
-        "model": "GPT-6 Astra",
-        "modelDate": "2026-09-03",
-        "ciLow": 165.88,
-        "ciHigh": 174.29,
-        "modelCount": 271
-      },
-      "asOf": "2026-10-26",
-      "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — Epoch Capabilities Index",
-      "confidence": "verified",
-      "freshness": {
-        "status": "due",
-        "asOf": "2026-10-26",
-        "reviewBy": "2026-12-10",
-        "daysOverdue": 6
-      },
-      "carriedForward": true
     }
   },
   "errors": [
-    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 121.6, expected 125.89 — calibration invalid",
-    "eciCapability: no reading this run — carried forward the previous one (as of 2026-10-26)"
+    "rss FutureWatch: Request failed with status code 503"
   ],
   "escalation": {
     "flagged": false
