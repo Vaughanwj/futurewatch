@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T04:45:10.239Z",
+  "generatedAt": "2026-12-17T05:01:40.655Z",
   "composite": {
-    "value": 58.1,
+    "value": 59.9,
     "coverage": 1,
     "weightByConfidence": {
       "verified": 0.27,
@@ -10,8 +10,8 @@
       "judgment": 0.385
     },
     "range": {
-      "low": 55.6,
-      "high": 61.2,
+      "low": 56.9,
+      "high": 63.5,
       "judgmentHalfWidth": 10,
       "method": "Published intervals (ECI, METR) plus ±10 points on judgment-scored inputs, each weighted by its share of the composite and combined in quadrature. A sensitivity range, not a statistical confidence interval."
     }
@@ -53,13 +53,13 @@
     "autonomy": {
       "name": "autonomy",
       "weight": 0.35,
-      "score": 74.6,
+      "score": 79.6,
       "coverage": 1,
       "indicators": [
         {
           "slug": "metrTimeHorizon",
           "weight": 0.7,
-          "score": 80.91351675816124
+          "score": 87.93671842992136
         },
         {
           "slug": "agenticAutonomyLevel",
@@ -124,92 +124,78 @@
       },
       {
         "date": "2024-05-13",
-        "value": 6.991195,
-        "alias": "GPT-4o (May 2024)"
+        "value": 7.11244,
+        "alias": "GPT-4o"
       },
       {
-        "date": "2024-06-20",
-        "value": 11.395377,
-        "alias": "Claude 3.5 Sonnet (Jun 2024)"
-      },
-      {
-        "date": "2024-09-12",
-        "value": 20.326586,
-        "alias": "o1-preview"
-      },
-      {
-        "date": "2024-10-22",
-        "value": 20.522872,
-        "alias": "Claude 3.5 Sonnet (Oct 2024)"
-      },
-      {
-        "date": "2024-12-17",
-        "value": 38.831588,
-        "alias": "o1 (medium)"
-      },
-      {
-        "date": "2025-02-24",
-        "value": 60.388937,
-        "alias": "claude-3-7-sonnet-20250219"
-      },
-      {
-        "date": "2025-04-16",
-        "value": 119.732634,
-        "alias": "o3"
+        "date": "2024-12-05",
+        "value": 35.2501,
+        "alias": "o1"
       },
       {
         "date": "2025-08-07",
-        "value": 203.012577,
-        "alias": "GPT-5 (high)"
-      },
-      {
-        "date": "2025-11-18",
-        "value": 224.325884,
-        "alias": "Gemini 3 Pro Preview"
+        "value": 180.559,
+        "alias": "GPT-5"
       },
       {
         "date": "2025-11-24",
-        "value": 292.994594,
+        "value": 275.373,
         "alias": "Claude Opus 4.5"
       },
       {
-        "date": "2025-12-11",
-        "value": 352.249302,
-        "alias": "GPT-5.2 (high)"
-      },
-      {
         "date": "2026-02-05",
-        "value": 718.80683,
+        "value": 384.048,
         "alias": "Claude Opus 4.6"
       },
       {
-        "date": "2026-04-07",
-        "value": 1044.780145,
-        "alias": "Claude Mythos Preview (Early)"
+        "date": "2026-04-16",
+        "value": 502.97,
+        "alias": "Claude Opus 4.7"
+      },
+      {
+        "date": "2026-04-23",
+        "value": 664.343,
+        "alias": "GPT-5.5"
+      },
+      {
+        "date": "2026-05-28",
+        "value": 710.613,
+        "alias": "Claude Opus 4.8"
+      },
+      {
+        "date": "2026-06-09",
+        "value": 934.74,
+        "alias": "Claude Fable 5"
+      },
+      {
+        "date": "2026-07-24",
+        "value": 1194.81,
+        "alias": "Claude Opus 5"
+      },
+      {
+        "date": "2026-09-01",
+        "value": 1812.89,
+        "alias": "Claude Fable 5.1"
+      },
+      {
+        "date": "2026-09-03",
+        "value": 2416.33,
+        "alias": "GPT-6 Astra"
       }
     ],
-    "metrDoublingDaysSince2023": 123,
-    "metrDoublingDaysAll": 162
+    "metrDoublingDaysSince2023": 127,
+    "metrDoublingDaysAll": 156,
+    "metrDoubling": {
+      "months": 3.61275,
+      "ciLowMonths": 2.08267,
+      "ciHighMonths": 4.93514,
+      "from": "2024-05-13",
+      "to": "2026-09-03",
+      "source": "METR"
+    },
+    "suiteSeam": "2024-05-13"
   },
   "stories": [
-    {
-      "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
-      "link": "https://arxiv.org/abs/2612.22966",
-      "published": "Wed, 16 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "SkillRefiner: Offline Skill Refinement from Historical Agent Traces",
-      "link": "https://arxiv.org/abs/2612.22969",
-      "published": "Wed, 16 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act",
-      "link": "https://arxiv.org/abs/2612.22981",
-      "published": "Wed, 16 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
     {
       "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
       "link": "https://metr.org/blog/2026-12-15-monitorability/",
@@ -251,19 +237,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 427,
+      "fetchMs": 1040,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 5,
+      "fetchMs": 1,
       "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 370,
+      "fetchMs": 76,
       "indicatorCount": 1
     },
     {
@@ -275,27 +261,19 @@
     {
       "source": "rss",
       "ok": false,
-      "fetchMs": 670,
+      "fetchMs": 275,
       "indicatorCount": 0
     }
   ],
   "freshness": {
     "scored": {
       "total": 9,
-      "fresh": 4,
+      "fresh": 5,
       "due": 1,
-      "stale": 4,
+      "stale": 3,
       "unknown": 0
     },
     "overdue": [
-      {
-        "slug": "metrTimeHorizon",
-        "scored": true,
-        "status": "stale",
-        "daysOverdue": 134,
-        "asOf": "2026-04-07",
-        "reviewBy": "2026-08-05"
-      },
       {
         "slug": "friLeapAgi",
         "scored": false,
@@ -340,16 +318,34 @@
   },
   "indicators": {
     "metrTimeHorizon": {
-      "value": 80.91351675816124,
+      "value": 87.93671842992136,
       "raw": {
-        "p50Minutes": 1044.780145,
-        "frontierModel": "Claude Mythos Preview (Early)",
-        "p80Minutes": 185.911829,
-        "ciLowMinutes": 508.876789,
-        "ciHighMinutes": 3304.261235,
-        "aboveSuiteCeiling": true,
-        "suite": "METR Time Horizon (via Epoch AI)",
-        "modelCount": 44,
+        "p50Minutes": 2416.33,
+        "frontierModel": "GPT-6 Astra",
+        "modelDate": "2026-09-03",
+        "p80Minutes": null,
+        "ciLowMinutes": 791.513,
+        "ciHighMinutes": 158701,
+        "ciLevel": 0.95,
+        "suiteCeilingMinutes": 12000,
+        "aboveSuiteCeiling": false,
+        "suite": "TH1.1 + TH2, METR Nov 2026",
+        "reportDate": "2026-11-20",
+        "reportUrl": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+        "measuredThrough": {
+          "model": "Claude Opus 5.5",
+          "date": "2026-09-22"
+        },
+        "seamDate": "2024-05-13",
+        "doubling": {
+          "months": 3.61275,
+          "ciLowMonths": 2.08267,
+          "ciHighMonths": 4.93514,
+          "from": "2024-05-13",
+          "to": "2026-09-03",
+          "source": "METR"
+        },
+        "modelCount": 22,
         "frontierSeries": [
           {
             "date": "2019-11-05",
@@ -373,79 +369,74 @@
           },
           {
             "date": "2024-05-13",
-            "value": 6.991195,
-            "alias": "GPT-4o (May 2024)"
+            "value": 7.11244,
+            "alias": "GPT-4o"
           },
           {
-            "date": "2024-06-20",
-            "value": 11.395377,
-            "alias": "Claude 3.5 Sonnet (Jun 2024)"
-          },
-          {
-            "date": "2024-09-12",
-            "value": 20.326586,
-            "alias": "o1-preview"
-          },
-          {
-            "date": "2024-10-22",
-            "value": 20.522872,
-            "alias": "Claude 3.5 Sonnet (Oct 2024)"
-          },
-          {
-            "date": "2024-12-17",
-            "value": 38.831588,
-            "alias": "o1 (medium)"
-          },
-          {
-            "date": "2025-02-24",
-            "value": 60.388937,
-            "alias": "claude-3-7-sonnet-20250219"
-          },
-          {
-            "date": "2025-04-16",
-            "value": 119.732634,
-            "alias": "o3"
+            "date": "2024-12-05",
+            "value": 35.2501,
+            "alias": "o1"
           },
           {
             "date": "2025-08-07",
-            "value": 203.012577,
-            "alias": "GPT-5 (high)"
-          },
-          {
-            "date": "2025-11-18",
-            "value": 224.325884,
-            "alias": "Gemini 3 Pro Preview"
+            "value": 180.559,
+            "alias": "GPT-5"
           },
           {
             "date": "2025-11-24",
-            "value": 292.994594,
+            "value": 275.373,
             "alias": "Claude Opus 4.5"
           },
           {
-            "date": "2025-12-11",
-            "value": 352.249302,
-            "alias": "GPT-5.2 (high)"
-          },
-          {
             "date": "2026-02-05",
-            "value": 718.80683,
+            "value": 384.048,
             "alias": "Claude Opus 4.6"
           },
           {
-            "date": "2026-04-07",
-            "value": 1044.780145,
-            "alias": "Claude Mythos Preview (Early)"
+            "date": "2026-04-16",
+            "value": 502.97,
+            "alias": "Claude Opus 4.7"
+          },
+          {
+            "date": "2026-04-23",
+            "value": 664.343,
+            "alias": "GPT-5.5"
+          },
+          {
+            "date": "2026-05-28",
+            "value": 710.613,
+            "alias": "Claude Opus 4.8"
+          },
+          {
+            "date": "2026-06-09",
+            "value": 934.74,
+            "alias": "Claude Fable 5"
+          },
+          {
+            "date": "2026-07-24",
+            "value": 1194.81,
+            "alias": "Claude Opus 5"
+          },
+          {
+            "date": "2026-09-01",
+            "value": 1812.89,
+            "alias": "Claude Fable 5.1"
+          },
+          {
+            "date": "2026-09-03",
+            "value": 2416.33,
+            "alias": "GPT-6 Astra"
           }
         ]
       },
-      "asOf": "2026-04-07",
-      "source": "METR time horizons (metr.org; github.com/METR/eval-analysis-public), mirrored by Epoch AI (CC-BY 4.0)",
+      "asOf": "2026-11-20",
+      "source": "METR capability update, Nov 2026 — combined TH1.1 + TH2 suite (metr.org, CC-BY 4.0)",
       "confidence": "provisional",
       "freshness": {
-        "status": "stale",
-        "asOf": "2026-04-07",
-        "reviewBy": "2026-08-05",
-        "daysOverdue": 134
+        "status": "fresh",
+        "asOf": "2026-11-20",
+        "reviewBy": "2027-03-20",
+        "daysOverdue": -93
       }
     },
     "eciCapability": {
@@ -700,6 +691,15 @@
       "note": "Four capability and autonomy inputs moved from hand-entered values to live feeds — the Epoch Capabilities Index (replacing a score last updated October 2025), Epoch's benchmark basket, the ARC Prize leaderboard, and METR's time horizons — and the 2 October METR and FLI corrections were applied. The reading rose accordingly; the world did not jump overnight. History since 29 July has been recomputed on the same basis (dashed on the chart); the values originally published are kept in history.json.",
       "from": 48,
       "to": 57
+    },
+    {
+      "id": "2026-12-metr-new-suite",
+      "date": "2026-12-17",
+      "title": "METR input rebuilt",
+      "note": "METR retired its original time-horizon page in September because models had saturated it. The Autonomy reading now comes from METR's November report, which pools those tasks with a new, harder suite: GPT-6 Astra at about 40 hours, against 17 hours before. The step up combines newer models (METR had measured none since April) with the new suite; it is not a one-day jump in the world. Most task times in the new suite are estimated and METR's own interval is very wide, so the reading stays provisional. METR has not yet measured models released after 22 September. “How fast” now shows METR's own published doubling time. Earlier days are not recomputed.",
+      "from": 58.1,
+      "to": 59.9,
+      "kind": "method-change"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T04:45:10.709Z",
+  "generatedAt": "2026-12-17T05:01:42.025Z",
   "status": {
     "headline": "No integrated autonomous self-expansion observed. Component capabilities are advancing independently.",
     "lastReviewed": "2026-07-29"
@@ -29,8 +29,8 @@
     "operationalAutonomy": {
       "reliableTaskHorizonMinutes": 185.911829,
       "reliableTaskHorizonModel": "Claude Mythos Preview (Early)",
-      "frontierTaskHorizonMinutes": 1044.780145,
-      "frontierTaskHorizonModel": "Claude Mythos Preview (Early)",
+      "frontierTaskHorizonMinutes": 2416.33,
+      "frontierTaskHorizonModel": "GPT-6 Astra",
       "computerUseSuccess": 72.1,
       "terminalTaskSuccess": 84.7191,
       "pendingCount": 0
@@ -789,21 +789,49 @@
         "startingBalance": 500,
         "simulationDurationDays": 365
       }
+    },
+    {
+      "id": "cdacc9be-fead-4516-bf82-762af25df2b2",
+      "capability": "operational_autonomy",
+      "metric": "metr_task_horizon_50pct",
+      "model": "GPT-6 Astra",
+      "modelProvider": null,
+      "value": 2416.33,
+      "unit": "minutes",
+      "environment": "controlled_lab",
+      "goalOrigin": "externally_assigned",
+      "scaffold": null,
+      "observedAt": "2026-09-03",
+      "publishedAt": null,
+      "sourceKind": "benchmark",
+      "sourceName": "METR capability update",
+      "sourceUrl": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "sourceDocumentId": null,
+      "sourceHash": "30d64e16fbf566a5fb4a6bd067328138d834c84711478943c640c821893cbbdb",
+      "confidence": "medium",
+      "evidenceLevel": 2,
+      "humanReviewRequired": false,
+      "reviewStatus": "not_required",
+      "notes": "METR task horizons are the human-expert duration of tasks at a given model success probability — not literal uninterrupted agent runtime. Combined TH1.1 + TH2 suite; METR publishes the 50% horizon only, so there is no 80% reading on this basis.",
+      "rawPayloadReference": null,
+      "extra": {
+        "suite": "TH1.1 + TH2, METR Nov 2026"
+      }
     }
   ],
   "sourceHealth": [
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 219,
-      "candidateCount": 2,
+      "fetchMs": 1184,
+      "candidateCount": 1,
       "pending": false,
       "pendingReason": null
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 5,
+      "fetchMs": 1,
       "candidateCount": 1,
       "pending": false,
       "pendingReason": null
@@ -811,7 +839,7 @@
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 10,
+      "fetchMs": 5,
       "candidateCount": 12,
       "pending": false,
       "pendingReason": null
@@ -843,10 +871,10 @@
   ],
   "errors": [],
   "ingestion": {
-    "recordsSeen": 15,
-    "recordsNormalized": 15,
-    "recordsSaved": 0,
-    "recordsDeduplicated": 15,
+    "recordsSeen": 14,
+    "recordsNormalized": 14,
+    "recordsSaved": 1,
+    "recordsDeduplicated": 13,
     "recordsQuarantined": 0,
     "pendingReviewCount": 0
   }

@@ -2092,12 +2092,13 @@
     },
     {
       "date": "2026-12-17",
-      "composite": 58.1,
+      "composite": 59.9,
       "pillars": {
         "capability": 55.5,
-        "autonomy": 74.6,
+        "autonomy": 79.6,
         "deployment": 35.3
-      }
+      },
+      "rebaseline": "2026-12-metr-new-suite"
     }
   ]
 }
