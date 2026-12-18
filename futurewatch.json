@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T20:53:24.323Z",
+  "generatedAt": "2026-12-18T20:54:33.778Z",
   "composite": {
     "value": 59.7,
     "coverage": 1,
@@ -20,13 +20,13 @@
     "capability": {
       "name": "capability",
       "weight": 0.45,
-      "score": 59,
+      "score": 58.9,
       "coverage": 1,
       "indicators": [
         {
           "slug": "eciCapability",
           "weight": 0.2,
-          "score": 83.49295774647888
+          "score": 83.09154929577463
         },
         {
           "slug": "epochBenchmarks",
@@ -197,22 +197,28 @@
   },
   "stories": [
     {
-      "title": "RSIGraph: A Recursively Self-Improving Planner for Scalable Graph Reasoning",
-      "link": "https://arxiv.org/abs/2612.25152",
-      "published": "Thu, 17 Dec 2026 00:00:00 -0500",
+      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
+      "link": "https://arxiv.org/abs/2612.27260",
+      "published": "Fri, 18 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Calibrating Agentic LLMs for Clinical Prediction",
-      "link": "https://arxiv.org/abs/2612.25160",
-      "published": "Thu, 17 Dec 2026 00:00:00 -0500",
+      "title": "Reliable Activation Steering under Sampling",
+      "link": "https://arxiv.org/abs/2612.27282",
+      "published": "Fri, 18 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Does Performance on Educational Tasks Depend on LLMs' Math Ability?",
-      "link": "https://arxiv.org/abs/2612.25177",
-      "published": "Thu, 17 Dec 2026 00:00:00 -0500",
+      "title": "From Assistants to Coworkers: AI Agents in the Enterprise",
+      "link": "https://arxiv.org/abs/2612.27320",
+      "published": "Fri, 18 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "Open-Source Agent Evaluation Platform",
+      "link": "https://metr.org/blog/2026-12-17-hawk/",
+      "published": "Thu, 17 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
     },
     {
       "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
@@ -231,12 +237,6 @@
       "link": "https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/",
       "published": "Mon, 07 Dec 2026 14:02:45 +0000",
       "feed": "Import AI"
-    },
-    {
-      "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
-      "link": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
-      "published": "Sat, 05 Dec 2026 00:00:00 -0800",
-      "feed": "metr.org"
     },
     {
       "title": "Import AI 483: Google&#8217;s self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
@@ -273,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1114,
+      "fetchMs": 1857,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 395,
+      "fetchMs": 394,
       "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 421,
+      "fetchMs": 480,
       "indicatorCount": 1
     },
     {
@@ -297,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 351,
+      "fetchMs": 267,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 784,
+      "fetchMs": 694,
       "indicatorCount": 0
     }
   ],
@@ -437,27 +437,27 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -93
+        "daysOverdue": -92
       }
     },
     "eciCapability": {
-      "value": 83.49295774647888,
+      "value": 83.09154929577463,
       "raw": {
-        "eci": 175.08,
+        "eci": 174.7,
         "model": "GPT-6.3 Astra",
         "modelDate": "2026-12-11",
-        "ciLow": 171.1,
-        "ciHigh": 179.63,
-        "modelCount": 272
+        "ciLow": 171.04,
+        "ciHigh": 178.85,
+        "modelCount": 273
       },
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-17",
       "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — Epoch Capabilities Index",
       "confidence": "verified",
       "freshness": {
         "status": "fresh",
-        "asOf": "2026-12-11",
-        "reviewBy": "2027-01-25",
-        "daysOverdue": -39
+        "asOf": "2026-12-17",
+        "reviewBy": "2027-01-31",
+        "daysOverdue": -44
       }
     },
     "epochBenchmarks": {
@@ -477,8 +477,8 @@
             "score": 0.9684343434343434,
             "model": "GPT-6.2 Astra (max)",
             "date": "2026-11-17",
-            "newest": "2026-12-11",
-            "rows": 355,
+            "newest": "2026-12-17",
+            "rows": 356,
             "retired": true,
             "dormant": false
           },
@@ -499,8 +499,8 @@
             "score": 0.9508771929824561,
             "model": "Claude Fable 5.2 (max)",
             "date": "2026-11-09",
-            "newest": "2026-12-11",
-            "rows": 140,
+            "newest": "2026-12-17",
+            "rows": 141,
             "retired": true,
             "dormant": false
           },
@@ -564,7 +564,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -84
+        "daysOverdue": -83
       }
     },
     "arcGap": {
@@ -602,7 +602,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -45
+        "daysOverdue": -44
       }
     },
     "selfLearning": {
@@ -617,7 +617,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -90
+        "daysOverdue": -89
       }
     },
     "realTimeEngagement": {
@@ -638,7 +638,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -90
+        "daysOverdue": -89
       }
     },
     "agenticAutonomyLevel": {
@@ -654,7 +654,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -90
+        "daysOverdue": -89
       }
     },
     "anthropicEconIndex": {
@@ -673,7 +673,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -73
+        "daysOverdue": -72
       }
     },
     "aiIndexEconomy": {
@@ -689,7 +689,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -119
+        "daysOverdue": -118
       }
     },
     "friLeapAgi": {
@@ -705,7 +705,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -90
+        "daysOverdue": -89
       }
     },
     "fliSafetyIndex": {
@@ -723,7 +723,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -29
+        "daysOverdue": -28
       }
     }
   },
