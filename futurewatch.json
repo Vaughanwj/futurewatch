@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T20:54:33.778Z",
+  "generatedAt": "2026-12-19T20:00:05.792Z",
   "composite": {
     "value": 59.7,
     "coverage": 1,
@@ -197,24 +197,6 @@
   },
   "stories": [
     {
-      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
-      "link": "https://arxiv.org/abs/2612.27260",
-      "published": "Fri, 18 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Reliable Activation Steering under Sampling",
-      "link": "https://arxiv.org/abs/2612.27282",
-      "published": "Fri, 18 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "From Assistants to Coworkers: AI Agents in the Enterprise",
-      "link": "https://arxiv.org/abs/2612.27320",
-      "published": "Fri, 18 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
       "title": "Open-Source Agent Evaluation Platform",
       "link": "https://metr.org/blog/2026-12-17-hawk/",
       "published": "Thu, 17 Dec 2026 00:00:00 -0800",
@@ -273,19 +255,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1857,
+      "fetchMs": 2479,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 394,
+      "fetchMs": 237,
       "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 480,
+      "fetchMs": 218,
       "indicatorCount": 1
     },
     {
@@ -297,13 +279,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 267,
+      "fetchMs": 304,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 694,
+      "fetchMs": 777,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +419,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -92
+        "daysOverdue": -91
       }
     },
     "eciCapability": {
@@ -457,7 +439,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -44
+        "daysOverdue": -43
       }
     },
     "epochBenchmarks": {
@@ -564,7 +546,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -83
+        "daysOverdue": -82
       }
     },
     "arcGap": {
@@ -602,7 +584,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -44
+        "daysOverdue": -43
       }
     },
     "selfLearning": {
@@ -617,7 +599,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -89
+        "daysOverdue": -88
       }
     },
     "realTimeEngagement": {
@@ -638,7 +620,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -89
+        "daysOverdue": -88
       }
     },
     "agenticAutonomyLevel": {
@@ -654,7 +636,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -89
+        "daysOverdue": -88
       }
     },
     "anthropicEconIndex": {
@@ -673,7 +655,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -72
+        "daysOverdue": -71
       }
     },
     "aiIndexEconomy": {
@@ -689,7 +671,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -118
+        "daysOverdue": -117
       }
     },
     "friLeapAgi": {
@@ -705,7 +687,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -89
+        "daysOverdue": -88
       }
     },
     "fliSafetyIndex": {
@@ -723,7 +705,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -28
+        "daysOverdue": -27
       }
     }
   },
