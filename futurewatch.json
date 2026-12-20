@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T20:00:05.792Z",
+  "generatedAt": "2026-12-20T20:23:33.518Z",
   "composite": {
     "value": 59.7,
     "coverage": 1,
@@ -197,6 +197,12 @@
   },
   "stories": [
     {
+      "title": "Five Basic Questions About Reward Hacking on METR Tasks",
+      "link": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+      "published": "Sat, 19 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
+    },
+    {
       "title": "Open-Source Agent Evaluation Platform",
       "link": "https://metr.org/blog/2026-12-17-hawk/",
       "published": "Thu, 17 Dec 2026 00:00:00 -0800",
@@ -206,12 +212,6 @@
       "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
       "link": "https://metr.org/blog/2026-12-15-monitorability/",
       "published": "Tue, 15 Dec 2026 00:00:00 -0800",
-      "feed": "metr.org"
-    },
-    {
-      "title": "How do AI agents behave when facing human and AI adversaries?",
-      "link": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
-      "published": "Fri, 11 Dec 2026 00:00:00 -0800",
       "feed": "metr.org"
     },
     {
@@ -255,19 +255,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 2479,
+      "fetchMs": 1765,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 237,
+      "fetchMs": 160,
       "indicatorCount": 2
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 218,
+      "fetchMs": 158,
       "indicatorCount": 1
     },
     {
@@ -279,13 +279,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 304,
+      "fetchMs": 211,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 777,
+      "fetchMs": 529,
       "indicatorCount": 0
     }
   ],
@@ -419,7 +419,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -91
+        "daysOverdue": -90
       }
     },
     "eciCapability": {
@@ -439,7 +439,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -43
+        "daysOverdue": -42
       }
     },
     "epochBenchmarks": {
@@ -546,7 +546,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -82
+        "daysOverdue": -81
       }
     },
     "arcGap": {
@@ -584,7 +584,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -43
+        "daysOverdue": -42
       }
     },
     "selfLearning": {
@@ -599,7 +599,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -88
+        "daysOverdue": -87
       }
     },
     "realTimeEngagement": {
@@ -620,7 +620,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -88
+        "daysOverdue": -87
       }
     },
     "agenticAutonomyLevel": {
@@ -636,7 +636,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -88
+        "daysOverdue": -87
       }
     },
     "anthropicEconIndex": {
@@ -655,7 +655,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -71
+        "daysOverdue": -70
       }
     },
     "aiIndexEconomy": {
@@ -671,7 +671,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -117
+        "daysOverdue": -116
       }
     },
     "friLeapAgi": {
@@ -687,7 +687,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -88
+        "daysOverdue": -87
       }
     },
     "fliSafetyIndex": {
@@ -705,7 +705,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -27
+        "daysOverdue": -26
       }
     }
   },
