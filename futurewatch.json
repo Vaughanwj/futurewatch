@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T20:23:33.518Z",
+  "generatedAt": "2026-12-21T23:22:58.384Z",
   "composite": {
-    "value": 59.7,
+    "value": 61.2,
     "coverage": 1,
     "weightByConfidence": {
       "verified": 0.27,
@@ -10,8 +10,8 @@
       "judgment": 0.385
     },
     "range": {
-      "low": 56.7,
-      "high": 63.3,
+      "low": 58.2,
+      "high": 64.8,
       "judgmentHalfWidth": 10,
       "method": "Published intervals (ECI, METR) plus ±10 points on judgment-scored inputs, each weighted by its share of the composite and combined in quadrature. A sensitivity range, not a statistical confidence interval."
     }
@@ -20,7 +20,7 @@
     "capability": {
       "name": "capability",
       "weight": 0.45,
-      "score": 58.9,
+      "score": 62.3,
       "coverage": 1,
       "indicators": [
         {
@@ -36,7 +36,7 @@
         {
           "slug": "arcGap",
           "weight": 0.2,
-          "score": 82.95811178325334
+          "score": 100
         },
         {
           "slug": "selfLearning",
@@ -197,6 +197,24 @@
   },
   "stories": [
     {
+      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
+      "link": "https://arxiv.org/abs/2612.29581",
+      "published": "Mon, 21 Dec 2026 00:00:00 -0500",
+      "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+      "link": "https://arxiv.org/abs/2612.29645",
+      "published": "Mon, 21 Dec 2026 00:00:00 -0500",
+      "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves",
+      "link": "https://arxiv.org/abs/2612.29654",
+      "published": "Mon, 21 Dec 2026 00:00:00 -0500",
+      "feed": "arXiv cs.AI"
+    },
+    {
       "title": "Five Basic Questions About Reward Hacking on METR Tasks",
       "link": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
       "published": "Sat, 19 Dec 2026 00:00:00 -0800",
@@ -255,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1765,
+      "fetchMs": 550,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
-      "ok": true,
-      "fetchMs": 160,
-      "indicatorCount": 2
+      "ok": false,
+      "fetchMs": 209,
+      "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 158,
+      "fetchMs": 166,
       "indicatorCount": 1
     },
     {
@@ -279,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 211,
+      "fetchMs": 200,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 529,
+      "fetchMs": 362,
       "indicatorCount": 0
     }
   ],
@@ -419,27 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -90
-      }
-    },
-    "eciCapability": {
-      "value": 83.09154929577463,
-      "raw": {
-        "eci": 174.7,
-        "model": "GPT-6.3 Astra",
-        "modelDate": "2026-12-11",
-        "ciLow": 171.04,
-        "ciHigh": 178.85,
-        "modelCount": 273
-      },
-      "asOf": "2026-12-17",
-      "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — Epoch Capabilities Index",
-      "confidence": "verified",
-      "freshness": {
-        "status": "fresh",
-        "asOf": "2026-12-17",
-        "reviewBy": "2027-01-31",
-        "daysOverdue": -42
+        "daysOverdue": -89
       }
     },
     "epochBenchmarks": {
@@ -459,8 +457,8 @@
             "score": 0.9684343434343434,
             "model": "GPT-6.2 Astra (max)",
             "date": "2026-11-17",
-            "newest": "2026-12-17",
-            "rows": 356,
+            "newest": "2026-12-21",
+            "rows": 360,
             "retired": true,
             "dormant": false
           },
@@ -481,8 +479,8 @@
             "score": 0.9508771929824561,
             "model": "Claude Fable 5.2 (max)",
             "date": "2026-11-09",
-            "newest": "2026-12-17",
-            "rows": 141,
+            "newest": "2026-12-21",
+            "rows": 145,
             "retired": true,
             "dormant": false
           },
@@ -546,11 +544,11 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -81
+        "daysOverdue": -80
       }
     },
     "arcGap": {
-      "value": 82.95811178325334,
+      "value": 100,
       "raw": {
         "generations": [
           {
@@ -565,10 +563,10 @@
           {
             "name": "ARC-AGI-3",
             "dataset": "Semi-Private",
-            "frontierScore": 0.8295811178325334,
+            "frontierScore": 0.8656391176999826,
             "humanScore": 1,
-            "frontierOverHuman": 0.8295811178325334,
-            "model": "GPT-6.3 Astra (Max)",
+            "frontierOverHuman": 0.8656391176999826,
+            "model": "Claude Opus 5.6 (XHigh)",
             "harness": "standard",
             "providerAdapter": {
               "score": 1,
@@ -577,14 +575,14 @@
           }
         ]
       },
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-21",
       "source": "ARC Prize leaderboard (arcprize.org/leaderboard) — ARC-AGI-2 Semi-Private, ARC-AGI-3 Standard harness",
       "confidence": "verified",
       "freshness": {
         "status": "fresh",
-        "asOf": "2026-12-17",
-        "reviewBy": "2027-01-31",
-        "daysOverdue": -42
+        "asOf": "2026-12-21",
+        "reviewBy": "2027-02-04",
+        "daysOverdue": -45
       }
     },
     "selfLearning": {
@@ -599,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -87
+        "daysOverdue": -86
       }
     },
     "realTimeEngagement": {
@@ -620,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -87
+        "daysOverdue": -86
       }
     },
     "agenticAutonomyLevel": {
@@ -636,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -87
+        "daysOverdue": -86
       }
     },
     "anthropicEconIndex": {
@@ -655,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -70
+        "daysOverdue": -69
       }
     },
     "aiIndexEconomy": {
@@ -671,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -116
+        "daysOverdue": -115
       }
     },
     "friLeapAgi": {
@@ -687,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -87
+        "daysOverdue": -86
       }
     },
     "fliSafetyIndex": {
@@ -705,11 +703,35 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -26
+        "daysOverdue": -25
       }
+    },
+    "eciCapability": {
+      "value": 83.09154929577463,
+      "raw": {
+        "eci": 174.7,
+        "model": "GPT-6.3 Astra",
+        "modelDate": "2026-12-11",
+        "ciLow": 171.04,
+        "ciHigh": 178.85,
+        "modelCount": 273
+      },
+      "asOf": "2026-12-17",
+      "source": "Epoch AI — Capabilities & benchmarking (epoch.ai/benchmarks, CC-BY 4.0) — Epoch Capabilities Index",
+      "confidence": "verified",
+      "freshness": {
+        "status": "fresh",
+        "asOf": "2026-12-17",
+        "reviewBy": "2027-01-31",
+        "daysOverdue": -41
+      },
+      "carriedForward": true
     }
   },
-  "errors": [],
+  "errors": [
+    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 122.76, expected 121.6 — calibration invalid",
+    "eciCapability: no reading this run — carried forward the previous one (as of 2026-12-17)"
+  ],
   "escalation": {
     "flagged": false
   },
