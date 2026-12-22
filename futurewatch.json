@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T23:22:58.384Z",
+  "generatedAt": "2026-12-22T21:46:55.902Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,39 +197,39 @@
   },
   "stories": [
     {
-      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
-      "link": "https://arxiv.org/abs/2612.29581",
-      "published": "Mon, 21 Dec 2026 00:00:00 -0500",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "link": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "published": "Tue, 22 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
+    },
+    {
+      "title": "Summary of METR's review of evidence regarding Amazon Ergo",
+      "link": "https://metr.org/blog/2026-12-22-amazon-ergo/",
+      "published": "Tue, 22 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
+    },
+    {
+      "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
+      "link": "https://arxiv.org/abs/2612.31364",
+      "published": "Tue, 22 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
-      "link": "https://arxiv.org/abs/2612.29645",
-      "published": "Mon, 21 Dec 2026 00:00:00 -0500",
+      "title": "Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review",
+      "link": "https://arxiv.org/abs/2612.31382",
+      "published": "Tue, 22 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves",
-      "link": "https://arxiv.org/abs/2612.29654",
-      "published": "Mon, 21 Dec 2026 00:00:00 -0500",
+      "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+      "link": "https://arxiv.org/abs/2612.31455",
+      "published": "Tue, 22 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
       "title": "Five Basic Questions About Reward Hacking on METR Tasks",
       "link": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
       "published": "Sat, 19 Dec 2026 00:00:00 -0800",
-      "feed": "metr.org"
-    },
-    {
-      "title": "Open-Source Agent Evaluation Platform",
-      "link": "https://metr.org/blog/2026-12-17-hawk/",
-      "published": "Thu, 17 Dec 2026 00:00:00 -0800",
-      "feed": "metr.org"
-    },
-    {
-      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-      "link": "https://metr.org/blog/2026-12-15-monitorability/",
-      "published": "Tue, 15 Dec 2026 00:00:00 -0800",
       "feed": "metr.org"
     },
     {
@@ -273,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 550,
+      "fetchMs": 1532,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 209,
+      "fetchMs": 207,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 166,
+      "fetchMs": 276,
       "indicatorCount": 1
     },
     {
@@ -297,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 200,
+      "fetchMs": 357,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 362,
+      "fetchMs": 359,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -89
+        "daysOverdue": -88
       }
     },
     "epochBenchmarks": {
@@ -458,7 +458,7 @@
             "model": "GPT-6.2 Astra (max)",
             "date": "2026-11-17",
             "newest": "2026-12-21",
-            "rows": 360,
+            "rows": 361,
             "retired": true,
             "dormant": false
           },
@@ -480,7 +480,7 @@
             "model": "Claude Fable 5.2 (max)",
             "date": "2026-11-09",
             "newest": "2026-12-21",
-            "rows": 145,
+            "rows": 146,
             "retired": true,
             "dormant": false
           },
@@ -512,8 +512,8 @@
             "score": 0.677,
             "model": "GPT-6.3 Astra Max",
             "date": "2026-12-11",
-            "newest": "2026-12-11",
-            "rows": 58,
+            "newest": "2026-12-21",
+            "rows": 69,
             "retired": false,
             "dormant": false
           },
@@ -544,7 +544,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -80
+        "daysOverdue": -79
       }
     },
     "arcGap": {
@@ -582,7 +582,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -45
+        "daysOverdue": -44
       }
     },
     "selfLearning": {
@@ -597,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -86
+        "daysOverdue": -85
       }
     },
     "realTimeEngagement": {
@@ -618,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -86
+        "daysOverdue": -85
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -86
+        "daysOverdue": -85
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -69
+        "daysOverdue": -68
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -115
+        "daysOverdue": -114
       }
     },
     "friLeapAgi": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -86
+        "daysOverdue": -85
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +703,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -25
+        "daysOverdue": -24
       }
     },
     "eciCapability": {
@@ -723,7 +723,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -41
+        "daysOverdue": -40
       },
       "carriedForward": true
     }
