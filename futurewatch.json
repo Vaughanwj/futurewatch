@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T21:46:55.902Z",
+  "generatedAt": "2026-12-23T21:45:56.172Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,8 +197,32 @@
   },
   "stories": [
     {
+      "title": "Artificial Intelligence in Wargaming and the Future of Operational Planning",
+      "link": "https://arxiv.org/abs/2612.35591",
+      "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+      "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
+      "link": "https://arxiv.org/abs/2612.35695",
+      "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+      "feed": "arXiv cs.AI"
+    },
+    {
+      "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
+      "link": "https://arxiv.org/abs/2612.35709",
+      "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+      "feed": "arXiv cs.AI"
+    },
+    {
       "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
       "link": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "published": "Tue, 22 Dec 2026 00:00:00 -0800",
+      "feed": "metr.org"
+    },
+    {
+      "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+      "link": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
       "published": "Tue, 22 Dec 2026 00:00:00 -0800",
       "feed": "metr.org"
     },
@@ -206,30 +230,6 @@
       "title": "Summary of METR's review of evidence regarding Amazon Ergo",
       "link": "https://metr.org/blog/2026-12-22-amazon-ergo/",
       "published": "Tue, 22 Dec 2026 00:00:00 -0800",
-      "feed": "metr.org"
-    },
-    {
-      "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
-      "link": "https://arxiv.org/abs/2612.31364",
-      "published": "Tue, 22 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review",
-      "link": "https://arxiv.org/abs/2612.31382",
-      "published": "Tue, 22 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
-      "link": "https://arxiv.org/abs/2612.31455",
-      "published": "Tue, 22 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Five Basic Questions About Reward Hacking on METR Tasks",
-      "link": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
-      "published": "Sat, 19 Dec 2026 00:00:00 -0800",
       "feed": "metr.org"
     },
     {
@@ -273,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1532,
+      "fetchMs": 446,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 207,
+      "fetchMs": 227,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 276,
+      "fetchMs": 255,
       "indicatorCount": 1
     },
     {
@@ -297,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 357,
+      "fetchMs": 522,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 359,
+      "fetchMs": 448,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -88
+        "daysOverdue": -87
       }
     },
     "epochBenchmarks": {
@@ -490,7 +490,7 @@
             "score": 0.743,
             "model": "Claude Fable 5.2",
             "date": "2026-11-09",
-            "newest": "2026-12-11",
+            "newest": "2026-12-21",
             "rows": 11,
             "retired": false,
             "dormant": false
@@ -544,7 +544,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -79
+        "daysOverdue": -78
       }
     },
     "arcGap": {
@@ -582,7 +582,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -44
+        "daysOverdue": -43
       }
     },
     "selfLearning": {
@@ -597,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -85
+        "daysOverdue": -84
       }
     },
     "realTimeEngagement": {
@@ -618,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -85
+        "daysOverdue": -84
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -85
+        "daysOverdue": -84
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -68
+        "daysOverdue": -67
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -114
+        "daysOverdue": -113
       }
     },
     "friLeapAgi": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -85
+        "daysOverdue": -84
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +703,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -24
+        "daysOverdue": -23
       }
     },
     "eciCapability": {
@@ -723,13 +723,13 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -40
+        "daysOverdue": -39
       },
       "carriedForward": true
     }
   },
   "errors": [
-    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 122.76, expected 121.6 — calibration invalid",
+    "epoch: ECI re-anchored? \"GPT-4 (Mar 2023)\" is 122.77, expected 121.6 — calibration invalid",
     "eciCapability: no reading this run — carried forward the previous one (as of 2026-12-17)"
   ],
   "escalation": {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T21:46:57.259Z",
+  "generatedAt": "2026-12-23T21:45:57.096Z",
   "status": {
     "headline": "No integrated autonomous self-expansion observed. Component capabilities are advancing independently.",
     "lastReviewed": "2026-07-29"
@@ -823,7 +823,7 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1043,
+      "fetchMs": 571,
       "candidateCount": 1,
       "pending": false,
       "pendingReason": null
@@ -831,7 +831,7 @@
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 0,
+      "fetchMs": 12,
       "candidateCount": 1,
       "pending": false,
       "pendingReason": null
@@ -839,7 +839,7 @@
     {
       "source": "epoch",
       "ok": true,
-      "fetchMs": 9,
+      "fetchMs": 10,
       "candidateCount": 12,
       "pending": false,
       "pendingReason": null
