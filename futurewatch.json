@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T21:45:56.172Z",
+  "generatedAt": "2026-12-24T21:46:06.787Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,21 +197,21 @@
   },
   "stories": [
     {
-      "title": "Artificial Intelligence in Wargaming and the Future of Operational Planning",
-      "link": "https://arxiv.org/abs/2612.35591",
-      "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+      "title": "(Why) Are AI Models Dishonest?",
+      "link": "https://arxiv.org/abs/2612.37768",
+      "published": "Thu, 24 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents",
-      "link": "https://arxiv.org/abs/2612.35695",
-      "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "link": "https://arxiv.org/abs/2612.37838",
+      "published": "Thu, 24 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
-      "link": "https://arxiv.org/abs/2612.35709",
-      "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+      "link": "https://arxiv.org/abs/2612.37840",
+      "published": "Thu, 24 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
@@ -273,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 446,
+      "fetchMs": 1151,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 227,
+      "fetchMs": 234,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 255,
+      "fetchMs": 312,
       "indicatorCount": 1
     },
     {
@@ -297,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 522,
+      "fetchMs": 322,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 448,
+      "fetchMs": 867,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -87
+        "daysOverdue": -86
       }
     },
     "epochBenchmarks": {
@@ -502,7 +502,7 @@
             "model": "Claude Fable 5.2 (Max, Default Fallback)",
             "date": "2026-11-09",
             "newest": "2026-11-10",
-            "rows": 241,
+            "rows": 234,
             "retired": false,
             "dormant": false
           },
@@ -544,7 +544,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -78
+        "daysOverdue": -77
       }
     },
     "arcGap": {
@@ -582,7 +582,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -43
+        "daysOverdue": -42
       }
     },
     "selfLearning": {
@@ -597,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -84
+        "daysOverdue": -83
       }
     },
     "realTimeEngagement": {
@@ -618,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -84
+        "daysOverdue": -83
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -84
+        "daysOverdue": -83
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -67
+        "daysOverdue": -66
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -113
+        "daysOverdue": -112
       }
     },
     "friLeapAgi": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -84
+        "daysOverdue": -83
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +703,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -23
+        "daysOverdue": -22
       }
     },
     "eciCapability": {
@@ -723,7 +723,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -39
+        "daysOverdue": -38
       },
       "carriedForward": true
     }
