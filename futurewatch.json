@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T21:46:06.787Z",
+  "generatedAt": "2026-12-25T21:47:12.371Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,21 +197,21 @@
   },
   "stories": [
     {
-      "title": "(Why) Are AI Models Dishonest?",
-      "link": "https://arxiv.org/abs/2612.37768",
-      "published": "Thu, 24 Dec 2026 00:00:00 -0500",
+      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+      "link": "https://arxiv.org/abs/2612.39780",
+      "published": "Fri, 25 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
-      "link": "https://arxiv.org/abs/2612.37838",
-      "published": "Thu, 24 Dec 2026 00:00:00 -0500",
+      "title": "Safe Automated Research",
+      "link": "https://arxiv.org/abs/2612.39815",
+      "published": "Fri, 25 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
-      "link": "https://arxiv.org/abs/2612.37840",
-      "published": "Thu, 24 Dec 2026 00:00:00 -0500",
+      "title": "Design and Analysis of Nano Medical Foundation Models",
+      "link": "https://arxiv.org/abs/2612.39824",
+      "published": "Fri, 25 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
@@ -273,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1151,
+      "fetchMs": 1720,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 234,
+      "fetchMs": 207,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 312,
+      "fetchMs": 217,
       "indicatorCount": 1
     },
     {
@@ -297,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 322,
+      "fetchMs": 196,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 867,
+      "fetchMs": 840,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -86
+        "daysOverdue": -85
       }
     },
     "epochBenchmarks": {
@@ -544,7 +544,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -77
+        "daysOverdue": -76
       }
     },
     "arcGap": {
@@ -582,7 +582,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -42
+        "daysOverdue": -41
       }
     },
     "selfLearning": {
@@ -597,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -83
+        "daysOverdue": -82
       }
     },
     "realTimeEngagement": {
@@ -618,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -83
+        "daysOverdue": -82
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -83
+        "daysOverdue": -82
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -66
+        "daysOverdue": -65
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -112
+        "daysOverdue": -111
       }
     },
     "friLeapAgi": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -83
+        "daysOverdue": -82
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +703,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -22
+        "daysOverdue": -21
       }
     },
     "eciCapability": {
@@ -723,7 +723,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -38
+        "daysOverdue": -37
       },
       "carriedForward": true
     }
