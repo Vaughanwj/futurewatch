@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T21:47:12.371Z",
+  "generatedAt": "2026-12-26T20:36:14.232Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,24 +197,6 @@
   },
   "stories": [
     {
-      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
-      "link": "https://arxiv.org/abs/2612.39780",
-      "published": "Fri, 25 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Safe Automated Research",
-      "link": "https://arxiv.org/abs/2612.39815",
-      "published": "Fri, 25 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
-      "title": "Design and Analysis of Nano Medical Foundation Models",
-      "link": "https://arxiv.org/abs/2612.39824",
-      "published": "Fri, 25 Dec 2026 00:00:00 -0500",
-      "feed": "arXiv cs.AI"
-    },
-    {
       "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
       "link": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
       "published": "Tue, 22 Dec 2026 00:00:00 -0800",
@@ -273,37 +255,37 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1720,
+      "fetchMs": 1554,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 207,
+      "fetchMs": 377,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 217,
+      "fetchMs": 331,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 0,
+      "fetchMs": 1,
       "indicatorCount": 7
     },
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 196,
+      "fetchMs": 365,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 840,
+      "fetchMs": 1765,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +419,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -85
+        "daysOverdue": -84
       }
     },
     "epochBenchmarks": {
@@ -544,7 +526,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -76
+        "daysOverdue": -75
       }
     },
     "arcGap": {
@@ -582,7 +564,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -41
+        "daysOverdue": -40
       }
     },
     "selfLearning": {
@@ -597,7 +579,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -82
+        "daysOverdue": -81
       }
     },
     "realTimeEngagement": {
@@ -618,7 +600,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -82
+        "daysOverdue": -81
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +616,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -82
+        "daysOverdue": -81
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +635,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -65
+        "daysOverdue": -64
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +651,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -111
+        "daysOverdue": -110
       }
     },
     "friLeapAgi": {
@@ -685,7 +667,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -82
+        "daysOverdue": -81
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -21
+        "daysOverdue": -20
       }
     },
     "eciCapability": {
@@ -723,7 +705,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -37
+        "daysOverdue": -36
       },
       "carriedForward": true
     }
