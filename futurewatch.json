@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T20:36:14.232Z",
+  "generatedAt": "2026-12-27T21:13:31.405Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -255,37 +255,37 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1554,
+      "fetchMs": 1228,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 377,
+      "fetchMs": 177,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 331,
+      "fetchMs": 618,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 1,
+      "fetchMs": 0,
       "indicatorCount": 7
     },
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 365,
+      "fetchMs": 269,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 1765,
+      "fetchMs": 394,
       "indicatorCount": 0
     }
   ],
@@ -419,7 +419,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -84
+        "daysOverdue": -83
       }
     },
     "epochBenchmarks": {
@@ -526,7 +526,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -75
+        "daysOverdue": -74
       }
     },
     "arcGap": {
@@ -564,7 +564,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -40
+        "daysOverdue": -39
       }
     },
     "selfLearning": {
@@ -579,7 +579,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -81
+        "daysOverdue": -80
       }
     },
     "realTimeEngagement": {
@@ -600,7 +600,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -81
+        "daysOverdue": -80
       }
     },
     "agenticAutonomyLevel": {
@@ -616,7 +616,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -81
+        "daysOverdue": -80
       }
     },
     "anthropicEconIndex": {
@@ -635,7 +635,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -64
+        "daysOverdue": -63
       }
     },
     "aiIndexEconomy": {
@@ -651,7 +651,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -110
+        "daysOverdue": -109
       }
     },
     "friLeapAgi": {
@@ -667,7 +667,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -81
+        "daysOverdue": -80
       }
     },
     "fliSafetyIndex": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -20
+        "daysOverdue": -19
       }
     },
     "eciCapability": {
@@ -705,7 +705,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -36
+        "daysOverdue": -35
       },
       "carriedForward": true
     }
