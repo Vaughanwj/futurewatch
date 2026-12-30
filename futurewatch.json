@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T22:33:01.936Z",
+  "generatedAt": "2026-12-30T22:37:23.137Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,21 +197,21 @@
   },
   "stories": [
     {
-      "title": "ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill",
-      "link": "https://arxiv.org/abs/2612.41482",
-      "published": "Tue, 29 Dec 2026 00:00:00 -0500",
+      "title": "Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network",
+      "link": "https://arxiv.org/abs/2612.45468",
+      "published": "Wed, 30 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "Penelope Chess: Two Paths to Victory",
-      "link": "https://arxiv.org/abs/2612.41516",
-      "published": "Tue, 29 Dec 2026 00:00:00 -0500",
+      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+      "link": "https://arxiv.org/abs/2612.45484",
+      "published": "Wed, 30 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel",
-      "link": "https://arxiv.org/abs/2612.41536",
-      "published": "Tue, 29 Dec 2026 00:00:00 -0500",
+      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+      "link": "https://arxiv.org/abs/2612.45506",
+      "published": "Wed, 30 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
@@ -273,37 +273,37 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 850,
+      "fetchMs": 1623,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 213,
+      "fetchMs": 225,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 151,
+      "fetchMs": 139,
       "indicatorCount": 1
     },
     {
       "source": "manual",
       "ok": true,
-      "fetchMs": 1,
+      "fetchMs": 0,
       "indicatorCount": 7
     },
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 205,
+      "fetchMs": 184,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 291,
+      "fetchMs": 681,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -81
+        "daysOverdue": -80
       }
     },
     "epochBenchmarks": {
@@ -544,7 +544,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -72
+        "daysOverdue": -71
       }
     },
     "arcGap": {
@@ -582,7 +582,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -37
+        "daysOverdue": -36
       }
     },
     "selfLearning": {
@@ -597,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -78
+        "daysOverdue": -77
       }
     },
     "realTimeEngagement": {
@@ -618,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -78
+        "daysOverdue": -77
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -78
+        "daysOverdue": -77
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -61
+        "daysOverdue": -60
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -107
+        "daysOverdue": -106
       }
     },
     "friLeapAgi": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -78
+        "daysOverdue": -77
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +703,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -17
+        "daysOverdue": -16
       }
     },
     "eciCapability": {
@@ -723,7 +723,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -33
+        "daysOverdue": -32
       },
       "carriedForward": true
     }
