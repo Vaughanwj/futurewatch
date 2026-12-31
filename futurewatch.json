@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T22:37:23.137Z",
+  "generatedAt": "2026-12-31T22:26:44.117Z",
   "composite": {
     "value": 61.2,
     "coverage": 1,
@@ -197,21 +197,21 @@
   },
   "stories": [
     {
-      "title": "Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network",
-      "link": "https://arxiv.org/abs/2612.45468",
-      "published": "Wed, 30 Dec 2026 00:00:00 -0500",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "link": "https://arxiv.org/abs/2612.47202",
+      "published": "Thu, 31 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
-      "link": "https://arxiv.org/abs/2612.45484",
-      "published": "Wed, 30 Dec 2026 00:00:00 -0500",
+      "title": "Contextual Probability from Semantic Minimality: Exact Information Costs in Decision Making",
+      "link": "https://arxiv.org/abs/2612.47203",
+      "published": "Thu, 31 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
-      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
-      "link": "https://arxiv.org/abs/2612.45506",
-      "published": "Wed, 30 Dec 2026 00:00:00 -0500",
+      "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
+      "link": "https://arxiv.org/abs/2612.47207",
+      "published": "Thu, 31 Dec 2026 00:00:00 -0500",
       "feed": "arXiv cs.AI"
     },
     {
@@ -273,19 +273,19 @@
     {
       "source": "metr",
       "ok": true,
-      "fetchMs": 1623,
+      "fetchMs": 1600,
       "indicatorCount": 1
     },
     {
       "source": "epoch",
       "ok": false,
-      "fetchMs": 225,
+      "fetchMs": 338,
       "indicatorCount": 1
     },
     {
       "source": "arc",
       "ok": true,
-      "fetchMs": 139,
+      "fetchMs": 436,
       "indicatorCount": 1
     },
     {
@@ -297,13 +297,13 @@
     {
       "source": "econ",
       "ok": true,
-      "fetchMs": 184,
+      "fetchMs": 378,
       "indicatorCount": 1
     },
     {
       "source": "rss",
       "ok": true,
-      "fetchMs": 681,
+      "fetchMs": 595,
       "indicatorCount": 0
     }
   ],
@@ -437,7 +437,7 @@
         "status": "fresh",
         "asOf": "2026-11-20",
         "reviewBy": "2027-03-20",
-        "daysOverdue": -80
+        "daysOverdue": -79
       }
     },
     "epochBenchmarks": {
@@ -544,7 +544,7 @@
         "status": "fresh",
         "asOf": "2026-12-11",
         "reviewBy": "2027-03-11",
-        "daysOverdue": -71
+        "daysOverdue": -70
       }
     },
     "arcGap": {
@@ -582,7 +582,7 @@
         "status": "fresh",
         "asOf": "2026-12-21",
         "reviewBy": "2027-02-04",
-        "daysOverdue": -36
+        "daysOverdue": -35
       }
     },
     "selfLearning": {
@@ -597,7 +597,7 @@
         "status": "fresh",
         "asOf": "2026-06-05",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -77
+        "daysOverdue": -76
       }
     },
     "realTimeEngagement": {
@@ -618,7 +618,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -77
+        "daysOverdue": -76
       }
     },
     "agenticAutonomyLevel": {
@@ -634,7 +634,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -77
+        "daysOverdue": -76
       }
     },
     "anthropicEconIndex": {
@@ -653,7 +653,7 @@
         "status": "fresh",
         "asOf": "2026-12-15",
         "reviewBy": "2027-02-28",
-        "daysOverdue": -60
+        "daysOverdue": -59
       }
     },
     "aiIndexEconomy": {
@@ -669,7 +669,7 @@
         "status": "fresh",
         "asOf": "2026-04-15",
         "reviewBy": "2027-04-15",
-        "daysOverdue": -106
+        "daysOverdue": -105
       }
     },
     "friLeapAgi": {
@@ -685,7 +685,7 @@
         "status": "fresh",
         "asOf": "2026-05-11",
         "reviewBy": "2027-03-17",
-        "daysOverdue": -77
+        "daysOverdue": -76
       }
     },
     "fliSafetyIndex": {
@@ -703,7 +703,7 @@
         "status": "fresh",
         "asOf": "2026-07-15",
         "reviewBy": "2027-01-15",
-        "daysOverdue": -16
+        "daysOverdue": -15
       }
     },
     "eciCapability": {
@@ -723,7 +723,7 @@
         "status": "fresh",
         "asOf": "2026-12-17",
         "reviewBy": "2027-01-31",
-        "daysOverdue": -32
+        "daysOverdue": -31
       },
       "carriedForward": true
     }
