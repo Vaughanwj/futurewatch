@@ -2216,6 +2216,15 @@
         "autonomy": 79.6,
         "deployment": 26.6
       }
+    },
+    {
+      "date": "2027-01-01",
+      "composite": 61.2,
+      "pillars": {
+        "capability": 62.3,
+        "autonomy": 79.6,
+        "deployment": 26.6
+      }
     }
   ]
 }
